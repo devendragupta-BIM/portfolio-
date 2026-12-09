@@ -1,0 +1,42 @@
+# Python & local dev utilities
+__pycache__/
+*.py
+*.pyc
+
+# Old template downloads & scratch HTML backups
+folira_lite.html
+omsharma_full.html
+exact_framer.html
+exact_framer_styles.css
+exact_ticker_section.html
+core_strengths_snippet.html
+ticker_snippet.html
+index_custom_3d.html
+index_devendra.html
+index_omsharma_backup.html
+
+# Legacy unused CSS & JS bundles
+css/circle-ticker.css
+css/luxury-palette.css
+css/omsharma-style.css
+css/ticker-scoped.css
+js/libs/
+js/copilot-simulator.js
+js/cursor-fx.js
+js/main.js
+js/omsharma-app.js
+js/portfolio-data.js
+js/three-scene.js
+
+# Intermediate / unused scratch images
+assets/devendra-about-python4k.jpg
+assets/devendra-hero-closeup.png
+assets/devendra-hero-cutout.png
+assets/devendra-hero-illustrated-raw.jpg
+assets/devendra-original.jpg
+assets/palette-moodboard.jpg
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

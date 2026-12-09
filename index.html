@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#C4572D" />
+  <title>Devendra Gupta — Freelance BIM Automation &amp; Revit API Developer</title>
+  <meta name="description"
+    content="Freelance BIM Automation Developer &amp; Revit API Consultant helping AEC teams automate Revit workflows, Clash-to-RFI AI pipelines, and Three.js Digital Twins." />
+
+  <!-- Open Graph / Social Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Devendra Gupta — Freelance BIM Automation &amp; Revit API Developer" />
+  <meta property="og:description"
+    content="Freelance BIM Automation Developer &amp; Revit API Consultant building one-click PyRevit tools, C# add-ins, Clash-to-RFI AI pipelines, and Three.js Digital Twins." />
+  <meta property="og:image" content="./assets/proj-clash-rfi.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Devendra Gupta — Freelance BIM Automation &amp; Revit API Developer" />
+  <meta name="twitter:description"
+    content="Freelance BIM Automation Developer &amp; Revit API Consultant building one-click Revit tools, AI copilots, and Digital Twins." />
+  <meta name="twitter:image" content="./assets/proj-clash-rfi.jpg" />
+
+  <!-- Fonts matching Ashish Tewari typography tokens -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,400&family=Martian+Mono:wght@400;500;600&family=Mona+Sans:ital,wght@0,400..800;1,400..700&family=Spline+Sans+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/ashish-style.css" />
+  <link rel="icon" type="image/jpeg" href="./assets/devendra-avatar.jpg" />
+</head>
+
+<body class="ah-home">
+
+  <!-- PRELOADER -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="pre-top mono">
+      <span>DEVENDRA GUPTA — BIM AUTOMATION</span>
+      <span>REVIT API · AI · DIGITAL TWINS</span>
+    </div>
+    <div>
+      <div class="pre-num" id="pre-num">00</div>
+      <div class="pre-bar"><span id="pre-bar"></span></div>
+    </div>
+  </div>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cur" id="cur" aria-hidden="true"></div>
+
+  <!-- STICKY FLOATING HEADER (Slides in past hero) -->
+  <header class="hd" id="hd">
+    <a href="#top" class="hd-brand">
+      <img src="./assets/devendra-avatar.jpg" alt="Devendra Gupta" />
+      <span>Devendra</span>
+    </a>
+
+    <div class="hd-right">
+      <nav class="hd-pill" aria-label="Primary Navigation">
+        <a href="#works">Works</a>
+        <button type="button" id="svc-drop-btn" aria-expanded="false" aria-controls="svc-mega">
+          Services
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </button>
+        <a href="#about">About</a>
+        <a href="#resume">Résumé</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a href="#contact" class="btn acc hd-cta-desk">
+        <span>Start a project</span>
+        <span class="btn-arr">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </span>
+      </a>
+
+      <button type="button" class="hd-mob-btn" data-mob-open aria-label="Open menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M3 6H15M3 12H15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <!-- Services Mega Dropdown -->
+      <div class="mega" id="svc-mega" role="region" aria-label="BIM Services Menu">
+        <div class="mega-grid">
+          <div class="mega-list">
+            <a href="#services" class="mega-item is-act" data-img="./assets/proj-electrical-suite.jpg">
+              <span class="mega-num">01</span>
+              <div>
+                <span class="mega-title">Revit API &amp; PyRevit Tools</span>
+                <span class="mega-sub">One-click checkers, C# add-ins &amp; schedules</span>
+              </div>
+            </a>
+            <a href="#services" class="mega-item" data-img="./assets/proj-revit-copilot.jpg">
+              <span class="mega-num">02</span>
+              <div>
+                <span class="mega-title">AI Copilots &amp; Standards RAG</span>
+                <span class="mega-sub">LoRA fine-tuning, ISO 19650 Q&amp;A &amp; 2D-to-3D</span>
+              </div>
+            </a>
+            <a href="#services" class="mega-item" data-img="./assets/proj-digital-twin.jpg">
+              <span class="mega-num">03</span>
+              <div>
+                <span class="mega-title">3D Digital Twins &amp; IoT</span>
+                <span class="mega-sub">Three.js WebGL models &amp; MQTT anomaly alerts</span>
+              </div>
+            </a>
+            <a href="#services" class="mega-item" data-img="./assets/proj-clash-rfi.jpg">
+              <span class="mega-num">04</span>
+              <div>
+                <span class="mega-title">Clash Detection &amp; BIM QA</span>
+                <span class="mega-sub">Navisworks XML-to-RFI &amp; LOD audits</span>
+              </div>
+            </a>
+            <a href="#services" class="mega-item" data-img="./assets/proj-ifc-mep.jpg">
+              <span class="mega-num">05</span>
+              <div>
+                <span class="mega-title">n8n Ops &amp; IFC Alignment</span>
+                <span class="mega-sub">Automated pipelines, exports &amp; .rfa generation</span>
+              </div>
+            </a>
+          </div>
+          <div class="mega-prev">
+            <img id="mega-prev-img" src="./assets/proj-electrical-suite.jpg" alt="BIM Automation Service Preview" />
+          </div>
+        </div>
+        <div class="mega-foot">
+          <a href="#services" class="mono" style="font-weight:600;">Explore all capabilities →</a>
+          <a href="#contact" class="btn sm acc">
+            <span>Start a project</span>
+            <span class="btn-arr">
+              <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+                <path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="mob-drawer" id="mob-drawer" aria-label="Mobile Navigation">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span class="mono">DEVENDRA GUPTA</span>
+      <button type="button" id="mob-close"
+        style="width:42px; height:42px; border-radius:50%; background:rgba(255,255,255,.12); color:#fff; display:grid; place-items:center;">✕</button>
+    </div>
+    <nav class="mob-nav">
+      <a href="#works">Works</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#resume">Résumé</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="mono" style="opacity:.65;">
+      devendragupta56789@gmail.com · +91 91425 77715 · <a href="https://github.com/devendragupta-BIM" target="_blank" rel="noopener" style="text-decoration:underline;">GitHub</a>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SECTION 1: ASHHERO (.ahw > section.ah-hero)
+       ======================================================================== -->
+  <div class="ahw" id="top">
+    <section class="ah-hero" aria-label="Hero">
+      <div class="ah-left">
+        <a href="#top" class="ah-logo">
+          <img src="./assets/devendra-avatar.jpg" alt="Devendra Gupta" />
+          <span>Devendra</span>
+        </a>
+
+        <button type="button" class="ah-mob-menu" data-mob-open aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M3 6H15M3 12H15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <!-- Dynamic Giant Wordmark + <h1> tags -->
+        <div class="ah-clip">
+          <span class="ah-tag" data-tag-o>&lt;h1&gt;</span>
+          <h1 class="ah-name" data-name>DEVENDRA</h1>
+          <span class="ah-tag" data-tag-c>&lt;/h1&gt;</span>
+        </div>
+
+        <!-- Portrait Cutout (Crisp 4K-sourced real photo close-up overlapping cream panel edge) -->
+        <div class="ah-cut-wrap">
+          <img src="./assets/devendra-hero-real-closeup.png" alt="Devendra Gupta — Freelance BIM Automation Developer" class="ah-cut"
+            data-cut />
+        </div>
+
+        <!-- Bottom Left Metadata & CTA -->
+        <div class="ah-foot-l">
+          <div class="ah-role">— FREELANCE BIM &amp; REVIT API DEVELOPER</div>
+          <div class="ah-actions">
+            <a href="#works" class="ah-cta">
+              <span>View my work</span>
+              <span class="ah-cta-badge">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.7"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </a>
+            <a href="#contact" class="ah-link-u">Hire me</a>
+          </div>
+          <div class="ah-clients">
+            <div class="ah-avs">
+              <span class="ah-av">BMSI</span>
+              <span class="ah-av">DXB</span>
+              <span class="ah-av">JUT</span>
+              <span class="ah-av is-plus">+11</span>
+            </div>
+            <div class="ah-clients-txt">
+              BMSI (India) &amp; Codeus IT (Dubai) · 11 shipped tools
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Floating Cream Panel -->
+      <div class="ah-panel-wrap">
+        <aside class="ah-panel" data-panel>
+          <nav class="ah-p-nav" aria-label="Hero Navigation">
+            <a href="#works">Work</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+          </nav>
+
+          <p class="ah-intro">
+            Hi, I’m <em>Devendra.</em> I help BIM teams &amp; founders replace manual Revit work with <em>one-click automation.</em>
+          </p>
+
+          <div>
+            <span class="ah-cv-label">RÉSUMÉ</span>
+            <div class="ah-cv-box">
+              <div>
+                <div class="ah-cv-name">Devendra Gupta</div>
+                <div class="ah-cv-sub">Freelance BIM Automation &amp; Revit API · India &amp; Dubai</div>
+              </div>
+              <a href="./assets/Devendra_Gupta_Resume.pdf" download="Devendra_Gupta_Resume.pdf"
+                class="btn dark-arr ah-cv-btn">
+                <span>Download CV</span>
+                <span class="btn-arr">
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
+                    <path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.7"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </a>
+            </div>
+            <div class="ah-cv-meta-row">
+              <a href="./assets/Devendra_Gupta_Resume.pdf" target="_blank" rel="noopener" class="ah-cv-link">VIEW PDF ·
+                2 PAGES</a>
+              <a href="https://github.com/devendragupta-BIM" target="_blank" rel="noopener" class="ah-cv-link">GITHUB · CODE</a>
+            </div>
+
+            <div class="ah-avail">
+              <span>AVAILABLE FOR FREELANCE</span>
+              <strong><span class="dot"></span> Client Projects · Global</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========================================================================
+       SECTION 2: VALUE PROPOSITION + CURSOR IMAGE TRAIL (.intro)
+       ======================================================================== -->
+  <section class="intro" data-trail>
+    <div class="trail" aria-hidden="true">
+      <img class="trail-img" src="./assets/proj-clash-rfi.jpg" alt="" />
+      <img class="trail-img" src="./assets/proj-electrical-suite.jpg" alt="" />
+      <img class="trail-img" src="./assets/proj-revit-copilot.jpg" alt="" />
+      <img class="trail-img" src="./assets/proj-digital-twin.jpg" alt="" />
+      <img class="trail-img" src="./assets/proj-bim-rag.jpg" alt="" />
+      <img class="trail-img" src="./assets/proj-ifc-mep.jpg" alt="" />
+    </div>
+
+    <div class="wrap">
+      <h2 id="intro-h" class="stmt">
+        Manual BIM work costs teams days. <span class="mute">I automate it into one click.</span>
+      </h2>
+
+      <div class="plats" aria-label="Core Technologies">
+        <span class="plat">
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M4 4h12v12H4z" stroke="currentColor" stroke-width="1.6" />
+            <path d="M8 8h4v4H8z" fill="currentColor" />
+          </svg>
+          Revit API &amp; C# <i>30+ tools</i>
+        </span>
+        <span class="plat">
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M11 2L4 11h6l-1 7 7-9h-6l1-7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+          </svg>
+          PyRevit <i>BMSI prod</i>
+        </span>
+        <span class="plat">
+          <svg viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.6" />
+            <path d="M10 3.5v13M3.5 10h13" stroke="currentColor" stroke-width="1.4" />
+          </svg>
+          Three.js &amp; MQTT <i>25 sensors</i>
+        </span>
+        <span class="plat">
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M4 14l4-4 3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+          Groq AI &amp; LoRA <i>IS 456 / NBC</i>
+        </span>
+        <span class="plat">
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M5 4h7l4 4v8H5V4z" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+          LangChain RAG <i>2,333 pages</i>
+        </span>
+        <span class="plat">
+          <svg viewBox="0 0 20 20" fill="none">
+            <circle cx="5" cy="10" r="2.2" stroke="currentColor" stroke-width="1.6" />
+            <circle cx="15" cy="6" r="2.2" stroke="currentColor" stroke-width="1.6" />
+            <circle cx="15" cy="14" r="2.2" stroke="currentColor" stroke-width="1.6" />
+            <path d="M7 9l6-2M7 11l6 2" stroke="currentColor" stroke-width="1.4" />
+          </svg>
+          n8n &amp; Python <i>auto RFIs</i>
+        </span>
+        <span class="plat">
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M10 3l6 3.5v7L10 17l-6-3.5v-7L10 3z" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+          Navisworks &amp; AutoCAD <i>State 2nd Runner-Up</i>
+        </span>
+      </div>
+
+      <div class="cols">
+        <div>
+          <h3>What I deliver</h3>
+          <p>Bespoke Revit 2026 C# add-ins, PyRevit electrical &amp; QA toolbars, automated Clash-to-RFI AI pipelines, and
+            interactive Three.js digital twins.</p>
+        </div>
+        <div>
+          <h3>Who hires me</h3>
+          <p>MEP &amp; structural consultancies (like BMSI), AEC digital twin teams in Dubai, and engineering leaders
+            cutting manual Revit coordination overhead.</p>
+        </div>
+        <div>
+          <h3>How we work</h3>
+          <p>Fixed-scope freelance sprints or ongoing retainers—turning multi-day manual checks into clean, documented,
+            one-click tools shipped to your team.</p>
+          <a href="#about" class="cols-link">How I work →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 3: SELECTED WORK — STICKY STACKING CARDS (#works)
+       ======================================================================== -->
+  <section class="works" id="works">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Featured Engineering Systems</span>
+          <h2 class="sec-h2">Selected work<sup>11</sup></h2>
+        </div>
+        <span class="mono" style="color:var(--mute);">Scroll to inspect stacking systems · Click any card for full
+          specs</span>
+      </div>
+
+      <div class="wk-stack">
+        <!-- Card 1: Clash-to-RFI -->
+        <article class="wkc is-white" style="--i:0" data-project-card>
+          <div class="wkc-in">
+            <div class="wkc-dim"></div>
+            <div class="wkc-body">
+              <div>
+                <div class="wkc-meta">
+                  <span>01 / AI &amp; Navisworks Pipeline</span>
+                  <span>2026</span>
+                </div>
+                <h3>Clash-to-RFI</h3>
+                <p class="wkc-desc">Reads Navisworks XML clash reports, cites IS 456:2000 &amp; NBC 2016 via fine-tuned
+                  Groq AI (HuggingFace LoRA), renders locations in Three.js, and emails discipline engineers through
+                  n8n.</p>
+                <div class="wkc-tags">
+                  <span class="wkc-tag">Python</span>
+                  <span class="wkc-tag">Groq AI (LoRA)</span>
+                  <span class="wkc-tag">n8n</span>
+                  <span class="wkc-tag">React + Three.js</span>
+                </div>
+              </div>
+              <div class="wkc-foot">
+                <div class="wkc-res">
+                  <b class="tn" data-count="12" data-suffix=" min">12 min</b>
+                  <span>12 clashes processed vs 2–3 days manual</span>
+                </div>
+                <button type="button" class="btn sm" data-open-project="clash-rfi">
+                  <span>Inspect system</span>
+                  <span class="btn-arr">
+                    <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+                      <path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.6"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <div class="wkc-vis">
+              <img src="./assets/proj-clash-rfi.jpg" alt="Clash-to-RFI Three.js & Navisworks Automation Dashboard"
+                loading="lazy" />
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Electrical Automation Suite -->
+        <article class="wkc is-dark" style="--i:1" data-project-card>
+          <div class="wkc-in">
+            <div class="wkc-dim"></div>
+            <div class="wkc-body">
+              <div>
+                <div class="wkc-meta">
+                  <span>02 / BMSI Production Toolbar</span>
+                  <span>2026</span>
+                </div>
+                <h3>Electrical Suite</h3>
+                <p class="wkc-desc">Daily-use PyRevit ribbon for BMSI’s electrical engineering team: flags conduit bend
+                  &amp; spacing violations by Element ID and builds Revit schedules straight from Excel.</p>
+                <div class="wkc-tags">
+                  <span class="wkc-tag">PyRevit</span>
+                  <span class="wkc-tag">Python</span>
+                  <span class="wkc-tag">Revit API</span>
+                  <span class="wkc-tag">Excel Automation</span>
+                </div>
+              </div>
+              <div class="wkc-foot">
+                <div class="wkc-res">
+                  <b class="tn" data-count="3" data-suffix=" tools">3 tools</b>
+                  <span>Bend Checker · Spacing QA · Excel-to-Schedule</span>
+                </div>
+                <button type="button" class="btn sm" data-open-project="electrical-suite">
+                  <span>Inspect system</span>
+                  <span class="btn-arr">
+                    <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+                      <path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.6"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <div class="wkc-vis">
+              <img src="./assets/proj-electrical-suite.jpg" alt="Electrical Automation Suite for Autodesk Revit"
+                loading="lazy" />
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: AI Copilot for Autodesk Revit -->
+        <article class="wkc is-stone" style="--i:2" data-project-card>
+          <div class="wkc-in">
+            <div class="wkc-dim"></div>
+            <div class="wkc-body">
+              <div>
+                <div class="wkc-meta">
+                  <span>03 / Generative BIM v0.15</span>
+                  <span>2026</span>
+                </div>
+                <h3>Revit AI Copilot</h3>
+                <p class="wkc-desc">In-Revit AI assistant delivering 100-pt model health scores, auto-fix clash
+                  resolution, smart renumbering, auto-dimensioning, generative MEP routing, and 2D floorplan-to-3D
+                  conversion.</p>
+                <div class="wkc-tags">
+                  <span class="wkc-tag">Python</span>
+                  <span class="wkc-tag">Revit API</span>
+                  <span class="wkc-tag">Generative AI</span>
+                  <span class="wkc-tag">2D-to-3D BIM</span>
+                </div>
+              </div>
+              <div class="wkc-foot">
+                <div class="wkc-res">
+                  <b class="tn" data-count="30" data-suffix="+">30+</b>
+                  <span>Automated features &amp; 100-pt health score</span>
+                </div>
+                <button type="button" class="btn sm" data-open-project="revit-copilot">
+                  <span>Inspect system</span>
+                  <span class="btn-arr">
+                    <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+                      <path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.6"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <div class="wkc-vis">
+              <img src="./assets/proj-revit-copilot.jpg" alt="AI Copilot for Autodesk Revit v0.15" loading="lazy" />
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: AI Digital Twin Dashboard -->
+        <article class="wkc is-orange" style="--i:3" data-project-card>
+          <div class="wkc-in">
+            <div class="wkc-dim"></div>
+            <div class="wkc-body">
+              <div>
+                <div class="wkc-meta">
+                  <span>04 / JUT Civil Dept &amp; Dubai Twins</span>
+                  <span>Beta</span>
+                </div>
+                <h3>AI Digital Twin</h3>
+                <p class="wkc-desc">G+2 Revit building rebuilt in Three.js streaming 25 MQTT IoT telemetry sensors (CO₂,
+                  energy, vibration, temp) with Isolation Forest anomaly alerts and natural-language queries.</p>
+                <div class="wkc-tags">
+                  <span class="wkc-tag">React + Three.js</span>
+                  <span class="wkc-tag">MQTT</span>
+                  <span class="wkc-tag">scikit-learn</span>
+                  <span class="wkc-tag">Dubai Twins</span>
+                </div>
+              </div>
+              <div class="wkc-foot">
+                <div class="wkc-res">
+                  <b class="tn" data-count="25" data-suffix=" IoT">25 IoT</b>
+                  <span>Real-time MQTT sensors &amp; anomaly alerts</span>
+                </div>
+                <button type="button" class="btn sm" data-open-project="digital-twin">
+                  <span>Inspect system</span>
+                  <span class="btn-arr">
+                    <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+                      <path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.6"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <div class="wkc-vis">
+              <img src="./assets/proj-digital-twin.jpg" alt="AI Digital Twin Dashboard Three.js & MQTT"
+                loading="lazy" />
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5: BIM AI Assistant (RAG) -->
+        <article class="wkc is-white" style="--i:4" data-project-card>
+          <div class="wkc-in">
+            <div class="wkc-dim"></div>
+            <div class="wkc-body">
+              <div>
+                <div class="wkc-meta">
+                  <span>05 / Local Vector RAG</span>
+                  <span>2026</span>
+                </div>
+                <h3>BIM AI Assistant</h3>
+                <p class="wkc-desc">Answers engineering queries across ISO 19650, LOD Specification, Revit &amp;
+                  Navisworks manuals while keeping uploaded confidential project PDFs strictly on local storage.</p>
+                <div class="wkc-tags">
+                  <span class="wkc-tag">LangChain</span>
+                  <span class="wkc-tag">ChromaDB</span>
+                  <span class="wkc-tag">Groq</span>
+                  <span class="wkc-tag">Streamlit</span>
+                </div>
+              </div>
+              <div class="wkc-foot">
+                <div class="wkc-res">
+                  <b class="tn" data-count="2333" data-suffix=" pg">2333 pg</b>
+                  <span>Indexed ISO 19650 &amp; LOD guides</span>
+                </div>
+                <button type="button" class="btn sm" data-open-project="bim-rag">
+                  <span>Inspect system</span>
+                  <span class="btn-arr">
+                    <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+                      <path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.6"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <div class="wkc-vis">
+              <img src="./assets/proj-bim-rag.jpg" alt="BIM AI Assistant RAG ISO 19650 Interface" loading="lazy" />
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6: IFCAlignmentManager, MEPFamily Forge & C# Clash Detection -->
+        <article class="wkc is-dark" style="--i:5" data-project-card>
+          <div class="wkc-in">
+            <div class="wkc-dim"></div>
+            <div class="wkc-body">
+              <div>
+                <div class="wkc-meta">
+                  <span>06 / Autodesk Revit 2026 Add-ins</span>
+                  <span>Open Source &amp; C#</span>
+                </div>
+                <h3>IFC &amp; MEP Forge</h3>
+                <p class="wkc-desc">Three native Revit 2026 add-ins: shared-coordinate IFC Alignment with 1-click undo,
+                  photo-to-parametric .rfa MEPFamily Forge, and custom C# Navisworks-style clash engine.</p>
+                <div class="wkc-tags">
+                  <span class="wkc-tag">Revit 2026</span>
+                  <span class="wkc-tag">C# Add-in</span>
+                  <span class="wkc-tag">IFCAlignmentManager</span>
+                  <span class="wkc-tag">MEPFamily Forge</span>
+                </div>
+              </div>
+              <div class="wkc-foot">
+                <div class="wkc-res">
+                  <b class="tn" data-count="2026" data-suffix="">2026</b>
+                  <span>3 custom Revit add-ins &amp; C# clash engine</span>
+                </div>
+                <button type="button" class="btn sm" data-open-project="ifc-mep">
+                  <span>Inspect system</span>
+                  <span class="btn-arr">
+                    <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+                      <path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.6"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <div class="wkc-vis">
+              <img src="./assets/proj-ifc-mep.jpg" alt="IFCAlignmentManager & MEPFamily Forge in Revit 2026"
+                loading="lazy" />
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 7: 12 Revit Models, Lead Gen & Chrome Exporter -->
+        <article class="wkc is-stone" style="--i:6" data-project-card>
+          <div class="wkc-in">
+            <div class="wkc-dim"></div>
+            <div class="wkc-body">
+              <div>
+                <div class="wkc-meta">
+                  <span>07 / Structural Models &amp; Ops Tools</span>
+                  <span>12 Models + Ops</span>
+                </div>
+                <h3>BIM Models &amp; Ops</h3>
+                <p class="wkc-desc">Self-taught Revit portfolio (25-storey high-rise, 100-suite hotel, G+7 RCC, G+3
+                  rebar) alongside an n8n + Seamless API Lead Gen Tool and 1-click Chrome Data Exporter.</p>
+                <div class="wkc-tags">
+                  <span class="wkc-tag">Autodesk Revit</span>
+                  <span class="wkc-tag">n8n + Seamless</span>
+                  <span class="wkc-tag">Chrome Extension API</span>
+                  <span class="wkc-tag">Google Sheets</span>
+                </div>
+              </div>
+              <div class="wkc-foot">
+                <div class="wkc-res">
+                  <b class="tn" data-count="12" data-suffix=" models">12 models</b>
+                  <span>Up to 25-storey towers + workflow scrapers</span>
+                </div>
+                <button type="button" class="btn sm" data-open-project="models-ops">
+                  <span>Inspect system</span>
+                  <span class="btn-arr">
+                    <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+                      <path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.6"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <div class="wkc-vis">
+              <img src="./assets/proc-bim-studio.jpg" alt="BIM Modeling Portfolio & Automation Systems"
+                loading="lazy" />
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 4: SERVICES INTERACTIVE LIST + STICKY DOCK + CURSOR PREVIEW
+       ======================================================================== -->
+  <section class="svc" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Freelance Capabilities · Fixed Scope or Retainer</span>
+          <h2 class="sec-h2">Five things I build for clients.</h2>
+        </div>
+      </div>
+
+      <div class="svc-grid">
+        <div class="ix-list" data-ix>
+          <div class="ix-hl" aria-hidden="true"></div>
+
+          <a href="#works" class="ix-r" data-img="./assets/proj-electrical-suite.jpg"
+            data-cap="PyRevit toolbars, conduit bend & spacing checkers, Excel-to-Schedule builders, and C# Revit 2026 add-ins.">
+            <span class="ix-num">01</span>
+            <span class="ix-title">Revit API &amp; PyRevit</span>
+            <span class="ix-sub">One-click team automation</span>
+          </a>
+
+          <a href="#works" class="ix-r" data-img="./assets/proj-revit-copilot.jpg"
+            data-cap="Generative MEP routing, 100-pt model health copilots, LoRA fine-tuning, and private ChromaDB RAG assistants.">
+            <span class="ix-num">02</span>
+            <span class="ix-title">AI Copilots &amp; RAG</span>
+            <span class="ix-sub">ISO 19650, NBC 2016 &amp; LoRA</span>
+          </a>
+
+          <a href="#works" class="ix-r" data-img="./assets/proj-digital-twin.jpg"
+            data-cap="Interactive Three.js building twins with 25+ MQTT IoT telemetry streams and Isolation Forest anomaly detection.">
+            <span class="ix-num">03</span>
+            <span class="ix-title">3D Digital Twins</span>
+            <span class="ix-sub">Three.js · MQTT · IoT telemetry</span>
+          </a>
+
+          <a href="#works" class="ix-r" data-img="./assets/proj-clash-rfi.jpg"
+            data-cap="Navisworks XML clash-to-RFI pipelines, native C# Revit clash engines, LOD audits, and IFC alignment.">
+            <span class="ix-num">04</span>
+            <span class="ix-title">Clash &amp; BIM QA</span>
+            <span class="ix-sub">Navisworks · Native C# · LOD</span>
+          </a>
+
+          <a href="#works" class="ix-r" data-img="./assets/proj-ifc-mep.jpg"
+            data-cap="n8n webhook workflows, Gmail RFI routing, Seamless API lead deduplication, and Chrome Extension exporters.">
+            <span class="ix-num">05</span>
+            <span class="ix-title">Workflow &amp; Data Ops</span>
+            <span class="ix-sub">n8n · FastAPI · Chrome Extensions</span>
+          </a>
+        </div>
+
+        <aside class="dock" aria-label="Service Preview">
+          <div class="dock-top">
+            <span class="mono" style="color:var(--mute);">LIVE CAPABILITY PREVIEW</span>
+            <span class="dock-n" data-dock-n>01 / 05</span>
+          </div>
+          <div class="dock-frame">
+            <img class="on" src="./assets/proj-electrical-suite.jpg" alt="Revit API & PyRevit Preview" />
+            <img src="./assets/proj-revit-copilot.jpg" alt="AI Copilots & RAG Preview" />
+            <img src="./assets/proj-digital-twin.jpg" alt="3D Digital Twins Preview" />
+            <img src="./assets/proj-clash-rfi.jpg" alt="Clash & BIM QA Preview" />
+            <img src="./assets/proj-ifc-mep.jpg" alt="Workflow & Data Ops Preview" />
+          </div>
+          <p class="dock-cap" data-dock-cap>PyRevit toolbars, conduit bend &amp; spacing checkers, Excel-to-Schedule
+            builders, and C# Revit 2026 add-ins.</p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Floating Cursor Preview Thumbnail -->
+    <div class="prev" id="svc-prev" aria-hidden="true">
+      <img src="./assets/proj-electrical-suite.jpg" alt="" />
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 5: PROCESS BENTO GRID (.proc / [data-bento])
+       ======================================================================== -->
+  <section class="proc" data-bento>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Engineering Workflow</span>
+          <h2 class="sec-h2">From site bottlenecks to one-click tools.</h2>
+        </div>
+      </div>
+
+      <div class="b2-grid">
+        <article class="b2 b2-wide b2-ph">
+          <img class="b2-ph-img" src="./assets/proc-bim-studio.jpg" alt="BIM Workstation Modeling" loading="lazy" />
+          <span class="mono">01 / AUDIT BOTTLENECKS</span>
+          <div>
+            <h3>Discover</h3>
+            <p>Sit alongside project engineers to spot repetitive manual checks—clash writing, conduit spacing, IFC
+              alignment, and sheet exports.</p>
+          </div>
+        </article>
+
+        <article class="b2 b2-narr is-dark">
+          <span class="mono" style="color:var(--rose);">02 / ARCHITECT LOGIC</span>
+          <div class="b2-media">
+            <img src="./assets/bento-script.jpg" alt="Python PyRevit Revit API Script Automation" loading="lazy" />
+          </div>
+          <div>
+            <h3>Script</h3>
+            <p>Build resilient Python, PyRevit, and C# Revit API logic that reads exact Element IDs, shared coordinates,
+              and discipline rules.</p>
+          </div>
+        </article>
+
+        <article class="b2 b2-narr is-white">
+          <span class="mono" style="color:var(--acc);">03 / INTEGRATE AI &amp; IOT</span>
+          <div class="b2-flow" aria-label="Automated AI & n8n Pipeline">
+            <div class="b2-flow-row">
+              <div class="b2-node">
+                <span class="b2-node-k">INPUT · XML / BIM</span>
+                <span class="b2-node-v">Navisworks Clash</span>
+              </div>
+              <span class="b2-conn">→</span>
+              <div class="b2-node is-acc">
+                <span class="b2-node-k">LLM · LORA</span>
+                <span class="b2-node-v">Groq IS 456 / NBC</span>
+              </div>
+            </div>
+            <div class="b2-flow-row">
+              <div class="b2-node">
+                <span class="b2-node-k">VECTOR · LOCAL</span>
+                <span class="b2-node-v">ChromaDB RAG</span>
+              </div>
+              <span class="b2-conn">→</span>
+              <div class="b2-node is-acc">
+                <span class="b2-node-k">OPS · N8N + 3D</span>
+                <span class="b2-node-v">Three.js &amp; Gmail</span>
+              </div>
+            </div>
+            <div class="b2-pipe-bar">
+              <span class="b2-pulse">LIVE PIPELINE</span>
+              <span>25 MQTT SENSORS · 0 MANUAL HANDOFFS</span>
+            </div>
+          </div>
+          <div>
+            <h3>Automate</h3>
+            <p>Connect Groq AI (IS 456 / NBC 2016), local ChromaDB RAG, Three.js 3D telemetry, or n8n email pipelines
+              with zero manual handoffs.</p>
+          </div>
+        </article>
+
+        <article class="b2 b2-wide b2-ph">
+          <img class="b2-ph-img" src="./assets/proj-revit-copilot.jpg" alt="Revit AI Copilot Deployment"
+            loading="lazy" />
+          <span class="mono">04 / SHIP TO PRODUCTION</span>
+          <div>
+            <h3>Deploy</h3>
+            <p>Deliver clean one-click Revit ribbon buttons and interactive web dashboards proven on live commercial,
+              electrical, and Dubai projects.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 6: ABOUT SECTION (#about.me)
+       ======================================================================== -->
+  <section class="me" id="about">
+    <div class="wrap">
+      <div class="me-grid">
+        <div class="me-ph">
+          <img src="./assets/devendra-about.jpg" alt="Devendra Gupta — BIM Automation Developer" loading="lazy" />
+        </div>
+        <div class="me-copy">
+          <span class="eyebrow">Freelance BIM Engineer</span>
+          <h2>I’m Devendra. <span class="mute">I turn tedious BIM work into tools your team runs in seconds.</span>
+          </h2>
+          <p>I’m an independent <strong>Freelance BIM Automation Developer</strong> consulting with
+            <strong>BMSI, Gurugram</strong> on production electrical PyRevit suites and building
+            <strong>Digital Twins for Jumeirah Island, Dubai</strong> with Codeus IT Solution—alongside completing my
+            B.Tech in Civil Engineering at <strong>JUT Ranchi (2025–2029)</strong>.</p>
+          <p>Unlike generic software freelancers, I natively model in Revit and AutoCAD (from 25-storey towers and G+7
+            RCC rebar to winning 2nd Runner-Up at the 2025 State AutoCAD Competition)—so the Python scripts, C#
+            add-ins, LoRA AI copilots, and n8n workflows I ship fit real engineering standards on day one.</p>
+          <div class="me-stats">
+            <div class="me-stat">
+              <b>30+</b>
+              <span>Revit AI Copilot features</span>
+            </div>
+            <div class="me-stat">
+              <b>12+</b>
+              <span>Self-taught Revit models</span>
+            </div>
+            <div class="me-stat">
+              <b>2nd Runner-Up</b>
+              <span>State AutoCAD Comp · 2025</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 7: MY RÉSUMÉ (#resume.cv)
+       ======================================================================== -->
+  <section class="cv" id="resume">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Curriculum Vitae</span>
+          <h2 class="sec-h2">My résumé.</h2>
+        </div>
+      </div>
+
+      <div class="cv-grid">
+        <div class="cv-card">
+          <span class="mono" style="color:var(--rose);">DEVENDRA GUPTA · FREELANCE BIM ENGINEER</span>
+          <h3>Freelance Revit API &amp; BIM Automation Consultant</h3>
+          <p class="cv-card-meta">India, Dubai &amp; Global Remote · Available for fixed-scope Revit add-ins, AI RAG
+            pipelines, and ongoing team automation retainers.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:8px;">
+            <a href="./assets/Devendra_Gupta_Resume.pdf" download="Devendra_Gupta_Resume.pdf" class="btn acc">
+              <span>Download CV</span>
+              <span class="btn-arr">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M7 2.5V10.5M7 10.5L3.5 7M7 10.5L10.5 7" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </a>
+            <a href="./assets/Devendra_Gupta_Resume.pdf" target="_blank" rel="noopener" class="mono"
+              style="border-bottom:1px solid rgba(255,255,255,.45); padding-bottom:2px;">View in browser →</a>
+            <a href="https://github.com/devendragupta-BIM" target="_blank" rel="noopener" class="mono"
+              style="border-bottom:1px solid rgba(255,255,255,.45); padding-bottom:2px;">GitHub →</a>
+          </div>
+          <span class="mono" style="opacity:.55;">PDF · 2 PAGES · UPDATED 2026</span>
+        </div>
+
+        <div class="cv-table">
+          <div class="cv-row">
+            <div class="cv-k">Now · 2026–Pres</div>
+            <div class="cv-v">
+              <h4>BIM Automation Consultant — BMSI, Gurugram (Part Time)</h4>
+              <p>Build Python and Revit API tools removing repetitive tasks; maintain the Electrical Automation Suite
+                (PyRevit); handle BIM model QA, clash detection, and LOD checks on active projects.</p>
+              <h4>BIM Developer — Codeus IT Solution, Gurugram (Part Time)</h4>
+              <p>Build interactive Digital Twins for Jumeirah Island, Dubai.</p>
+            </div>
+          </div>
+
+          <div class="cv-row">
+            <div class="cv-k">Education</div>
+            <div class="cv-v">
+              <h4>B.Tech Civil Engineering — Jharkhand University of Technology, Ranchi (2025 – 2029)</h4>
+              <p>Member, College Technical Club · Built the JUT Civil Department G+2 AI Digital Twin Dashboard (Beta).
+              </p>
+            </div>
+          </div>
+
+          <div class="cv-row">
+            <div class="cv-k">Achievements</div>
+            <div class="cv-v">
+              <h4>2nd Runner-Up, State-Level AutoCAD Competition, Jharkhand (2025)</h4>
+              <p>Built an AI Copilot inside Autodesk Revit with 30+ features and production time-saving BIM tools.</p>
+            </div>
+          </div>
+
+          <div class="cv-row">
+            <div class="cv-k">Technical Skills</div>
+            <div class="cv-v">
+              <div class="cv-pills">
+                <span class="cv-pill">Revit &amp; Revit API</span>
+                <span class="cv-pill">PyRevit</span>
+                <span class="cv-pill">AutoCAD</span>
+                <span class="cv-pill">Dynamo</span>
+                <span class="cv-pill">Navisworks</span>
+                <span class="cv-pill">Tekla Structures (API)</span>
+                <span class="cv-pill">Python</span>
+                <span class="cv-pill">C#</span>
+                <span class="cv-pill">JavaScript &amp; React</span>
+                <span class="cv-pill">FastAPI &amp; SQL</span>
+                <span class="cv-pill">n8n</span>
+                <span class="cv-pill">LangChain &amp; ChromaDB</span>
+                <span class="cv-pill">Groq &amp; LoRA</span>
+                <span class="cv-pill">Three.js &amp; MQTT</span>
+                <span class="cv-pill">ISO 19650 · LOD · 4D</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 8: FAQ ACCORDION (.faq / [data-acc])
+       ======================================================================== -->
+  <section class="faq" data-acc>
+    <div class="wrap">
+      <div class="faq-grid">
+        <div class="faq-side">
+          <span class="eyebrow">Common Questions</span>
+          <h2 class="sec-h2">Questions,<br />answered.</h2>
+
+          <div class="faq-card">
+            <img src="./assets/devendra-avatar.jpg" alt="Devendra Gupta" />
+            <div>
+              <div style="font-weight:600; font-size:15px;">Have a specific workflow?</div>
+              <a href="mailto:devendragupta56789@gmail.com"
+                style="font-size:13.5px; color:var(--acc); font-weight:600;">Write to me →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-list">
+          <div class="acc-i is-open">
+            <button type="button" class="acc-b" aria-expanded="true">
+              <span>How do freelance engagements work—fixed scope or ongoing retainer?</span>
+              <span class="acc-ico">+</span>
+            </button>
+            <div class="acc-p">
+              <div>Both. For a single tool (like a PyRevit QA checker, IFC alignment add-in, or Clash-to-RFI pipeline),
+                we scope a clear fixed deliverable with full source code handoff. For active BIM consultancies (like
+                BMSI), I also work on flexible part-time monthly retainers turning weekly team bottlenecks into
+                scripts.</div>
+            </div>
+          </div>
+
+          <div class="acc-i">
+            <button type="button" class="acc-b" aria-expanded="false">
+              <span>What manual BIM tasks can you automate inside Revit or Navisworks?</span>
+              <span class="acc-ico">+</span>
+            </button>
+            <div class="acc-p">
+              <div>Conduit bend/spacing QA checks, Excel-to-Revit schedule generation, shared coordinate IFC alignment,
+                auto-dimensioning/tagging, smart renumbering, parametric .rfa family creation, and Navisworks XML
+                clash-to-RFI emailing.</div>
+            </div>
+          </div>
+
+          <div class="acc-i">
+            <button type="button" class="acc-b" aria-expanded="false">
+              <span>How fast is your Clash-to-RFI system compared to manual workflows?</span>
+              <span class="acc-ico">+</span>
+            </button>
+            <div class="acc-p">
+              <div>Tested on 12 real clashes, the Python + Groq AI (LoRA) + n8n pipeline read XML coordinates, cited IS
+                456:2000 &amp; NBC 2016, mapped elements in Three.js, and emailed discipline engineers in
+                minutes—instead of 2–3 days manually.</div>
+            </div>
+          </div>
+
+          <div class="acc-i">
+            <button type="button" class="acc-b" aria-expanded="false">
+              <span>Will our confidential project PDFs and Revit models stay private?</span>
+              <span class="acc-ico">+</span>
+            </button>
+            <div class="acc-p">
+              <div>Yes. All C# / PyRevit add-ins run 100% locally inside your Autodesk Revit workstation, and my
+                ChromaDB BIM AI Assistant keeps uploaded project PDFs strictly on local storage with zero public cloud
+                training.</div>
+            </div>
+          </div>
+
+          <div class="acc-i">
+            <button type="button" class="acc-b" aria-expanded="false">
+              <span>Do you hand over full source code for C# add-ins &amp; PyRevit scripts?</span>
+              <span class="acc-ico">+</span>
+            </button>
+            <div class="acc-p">
+              <div>Yes—every client engagement includes clean source code (Python/PyRevit scripts or compiled C# Revit
+                2024–2026 Visual Studio add-ins), installation instructions, and walk-through support for your
+                engineers.</div>
+            </div>
+          </div>
+
+          <div class="acc-i">
+            <button type="button" class="acc-b" aria-expanded="false">
+              <span>What is the fastest way to book you for a freelance BIM project?</span>
+              <span class="acc-ico">+</span>
+            </button>
+            <div class="acc-p">
+              <div>Send a quick summary of your workflow bottleneck (and Revit/Navisworks version) to
+                devendragupta56789@gmail.com or +91 91425 77715. I respond the same day with a clear technical plan and
+                timeline.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 9: CLOSING CTA + HOVER GRIN SWAP (#contact / [data-grin])
+       ======================================================================== -->
+  <section class="closing" id="contact">
+    <div class="wrap">
+      <div class="cl-grid">
+        <div class="cl-t">
+          <div>
+            <span class="eyebrow" style="color:rgba(255,255,255,.6);">Available for Freelance Sprints</span>
+            <h2>Need a custom Revit tool or AI pipeline? Start with <em>one short email.</em></h2>
+          </div>
+
+          <div>
+            <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-bottom:24px;">
+              <a href="mailto:devendragupta56789@gmail.com?subject=Freelance%20BIM%20Automation%20Project" class="btn acc"
+                data-grin-trigger>
+                <span>Write to me</span>
+                <span class="btn-arr">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.6"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </a>
+              <a href="https://www.linkedin.com/in/devendra-gupta-b943b4377" target="_blank" rel="noopener" class="mono"
+                style="border-bottom:1px solid rgba(255,255,255,.4); padding-bottom:3px;">LinkedIn →</a>
+              <a href="https://github.com/devendragupta-BIM" target="_blank" rel="noopener" class="mono"
+                style="border-bottom:1px solid rgba(255,255,255,.4); padding-bottom:3px;">GitHub →</a>
+            </div>
+            <div
+              style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-top:18px; border-top:1px solid rgba(255,255,255,.12); font-size:13.5px; color:rgba(255,255,255,.72);">
+              <span style="display:inline-flex; align-items:center; gap:8px;"><span class="dot"></span> Booking
+                freelance Revit API, AI &amp; Digital Twin sprints</span>
+              <span class="mono">+91 91425 77715</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hovering "Write to me" swaps neutral portrait to big grin -->
+        <div class="cl-i" data-grin aria-label="Devendra Gupta Portrait">
+          <img class="neutral" src="./assets/devendra-face.jpg" alt="Devendra Gupta Portrait" loading="lazy" />
+          <img class="grin" src="./assets/devendra-grin.jpg" alt="Devendra Gupta Smiling Portrait" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FOOTER (.ft)
+       ======================================================================== -->
+  <footer class="ft">
+    <div class="wrap">
+      <div class="ft-top">
+        <div>
+          <span class="mono" style="color:var(--rose);">SAY HELLO</span>
+          <div>
+            <a href="mailto:devendragupta56789@gmail.com" class="ft-mail">
+              <span>devendragupta56789@gmail.com</span>
+              <span class="btn-arr"
+                style="background:var(--acc); color:#fff; width:40px; height:40px; display:inline-grid;">
+                <svg width="16" height="16" viewBox="0 0 14 14" fill="none">
+                  <path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </a>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:18px; font-size:14px; color:rgba(255,255,255,.7);">
+            <span style="display:inline-flex; align-items:center; gap:8px;"><span class="dot"></span> Available for
+              freelance &amp; consulting sprints</span>
+            <span>India &amp; Dubai · Working with AEC teams worldwide</span>
+          </div>
+        </div>
+
+        <nav class="ft-links" aria-label="Footer Links">
+          <div class="ft-col">
+            <h4>Site</h4>
+            <ul>
+              <li><a href="#top">Home</a></li>
+              <li><a href="#works">Selected Work</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#resume">Résumé</a></li>
+            </ul>
+          </div>
+          <div class="ft-col">
+            <h4>Systems</h4>
+            <ul>
+              <li><a href="#works">Clash-to-RFI</a></li>
+              <li><a href="#works">Electrical Suite</a></li>
+              <li><a href="#works">Revit AI Copilot</a></li>
+              <li><a href="#works">AI Digital Twin</a></li>
+              <li><a href="#works">BIM RAG Assistant</a></li>
+            </ul>
+          </div>
+          <div class="ft-col">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="https://github.com/devendragupta-BIM" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/devendra-gupta-b943b4377" target="_blank"
+                  rel="noopener">LinkedIn</a></li>
+              <li><a href="mailto:devendragupta56789@gmail.com">Email</a></li>
+              <li><a href="tel:+919142577715">+91 91425 77715</a></li>
+              <li><a href="./assets/Devendra_Gupta_Resume.pdf" target="_blank" rel="noopener">Resume PDF</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="ft-word">DEVENDRA</div>
+
+      <div class="ft-bot">
+        <span>© 2026 Devendra Gupta · BIM Automation Developer &amp; Civil Engineering (JUT Ranchi)</span>
+        <button type="button" id="back-top" class="mono"
+          style="color:#fff; border:1px solid rgba(255,255,255,.22); padding:8px 16px; border-radius:999px;">Back to top
+          ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div class="pmodal" id="pmodal" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="pmodal-box" data-lenis-prevent>
+      <div class="pmodal-head">
+        <div>
+          <span class="mono" id="pm-tag" style="color:var(--acc); font-weight:600;"></span>
+          <h3 id="pm-title"
+            style="font:620 clamp(1.8rem, 3vw, 2.8rem)/1 var(--f); letter-spacing:-.045em; margin:8px 0 6px;"></h3>
+          <div class="mono" id="pm-stack" style="color:var(--mute);"></div>
+        </div>
+        <button type="button" class="pmodal-close" id="pmodal-close" aria-label="Close modal">✕</button>
+      </div>
+      <img class="pmodal-img" id="pm-img" src="" alt="" />
+      <ul class="pmodal-bullets" id="pm-bullets"></ul>
+    </div>
+  </div>
+
+  <!-- Libraries (Lenis + GSAP + ScrollTrigger) -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="./js/ashish-engine.js"></script>
+</body>
+
+</html>
