@@ -67,19 +67,19 @@
       const octx = off.getContext("2d");
 
       const isMobile = width <= 900;
-      const padLeft = Math.max(20, Math.min(48, width * 0.0334));
+      const padLeft = Math.max(20, Math.min(48, width * 0.032));
       const fontSize = isMobile
-        ? Math.max(60, Math.min(82, width * 0.19))
-        : Math.max(115, Math.min(240, width * 0.145));
+        ? Math.max(58, Math.min(80, width * 0.19))
+        : Math.max(108, Math.min(216, width * 0.135));
 
       octx.fillStyle = "#fff";
       octx.textBaseline = "top";
-      octx.font = `900 ${fontSize}px "Big Shoulders Display", Impact, sans-serif`;
+      octx.font = `800 ${fontSize}px "Barlow Condensed", Impact, sans-serif`;
 
-      const lineH = fontSize * 0.84;
+      const lineH = fontSize * 0.86;
       const startY = isMobile
-        ? Math.max(242, height - lineH * 2 - 22)
-        : Math.max(96, height * 0.16);
+        ? Math.max(240, height - lineH * 2 - 22)
+        : Math.max(86, height * 0.14);
 
       octx.fillText("DEVENDRA", padLeft, startY);
       octx.fillText("GUPTA", padLeft, startY + lineH);
@@ -142,9 +142,9 @@
         }
 
         if (acidMix > 0.25) {
-          ctx.fillStyle = `rgba(212, 255, 63, ${0.72 + acidMix * 0.28})`;
+          ctx.fillStyle = `rgba(44, 245, 160, ${0.74 + acidMix * 0.26})`;
         } else {
-          ctx.fillStyle = "rgba(236, 234, 228, 0.94)";
+          ctx.fillStyle = "rgba(240, 238, 233, 0.94)";
         }
 
         ctx.beginPath();
@@ -274,28 +274,28 @@
 
     const PHASES = [
       {
-        title: "01 / AUDIT",
-        desc: "Embed directly with engineering and electrical teams to surface hours lost in clash reports, conduit spacing checks, and spreadsheet tracking.",
-        foot: "REVIT QA · ELEMENT IDS · SHARED COORDINATES"
+        title: "01 / STRUCTURAL",
+        desc: "Parse host project shared coordinates, grid references, and element bounding boxes natively via C# and Python Revit API hooks.",
+        foot: "REVIT API · SHARED COORDINATES · AABB"
       },
       {
-        title: "02 / ARCHITECT",
-        desc: "Write deterministic C#, WPF, Python, and Node.js engines with spatial AABB pruning, PairKey tracking, and native Family API geometry.",
-        foot: "C# · PYTHON · NODE.JS DXF · WPF PANELS"
+        title: "02 / MEP ROUTING",
+        desc: "Run automated conduit bend & clearance validation, solid Boolean clash detection, PairKey tracking, and direct spool sheet extraction.",
+        foot: "CONDUIT QA · SOLID BOOLEAN · SPOOLS"
       },
       {
-        title: "03 / AUTOMATE",
-        desc: "Wire Groq LLaMA-3 & Vision, ChromaDB RAG, Three.js GPU instancing, and n8n pipelines into instant one-click deliverables.",
-        foot: "GROQ VISION · THREE.JS 1,000+ · N8N WORKFLOWS"
+        title: "03 / AI & TWIN OPS",
+        desc: "Connect Groq LLaMA-3 resolution (<1s), ~15s Vision-to-.rfa synthesis, ChromaDB RAG, and 1,000+ worker GPU-instanced Digital Twins.",
+        foot: "GROQ VISION · THREE.JS 1,000+ · N8N"
       }
     ];
 
-    // Setup Three.js WebGL stage if available
+    // Setup Procedural 3D BIM Building + MEP + AABB Clash Scene (NO Face Photo)
     let threeReady = false;
-    let renderer, scene, camera, group;
-    let mainMat, depthMat, wireMat;
-    let mainMesh, depthMesh, wireMesh;
-    let lightX = 0.25, lightY = 0.18;
+    let renderer, scene, camera, rootGroup;
+    let structGroup, mepGroup, clashGroup;
+    let clashBoxMat, mepMat;
+    let pointerTiltX = 0, pointerTiltY = 0;
 
     if (canvas && typeof window.THREE !== "undefined") {
       try {
@@ -304,121 +304,110 @@
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
         scene = new THREE.Scene();
-        camera = new THREE.PerspectiveCamera(32, 1, 0.1, 25);
-        camera.position.set(0, 0, 4.4);
-        group = new THREE.Group();
-        scene.add(group);
+        camera = new THREE.PerspectiveCamera(34, 1, 0.1, 30);
+        camera.position.set(0, 1.35, 6.2);
+        camera.lookAt(0, 0, 0);
 
-        const loader = new THREE.TextureLoader();
-        const texColor = loader.load("./assets/devendra-lp-portrait.jpg");
-        const texDepth = loader.load("./assets/devendra-lp-depth.png");
+        rootGroup = new THREE.Group();
+        scene.add(rootGroup);
 
-        const geo = new THREE.PlaneGeometry(2.35, 2.47, 84, 88);
+        // Isometric base orientation
+        rootGroup.rotation.x = 0.28;
+        rootGroup.rotation.y = -0.62;
 
-        const vertexShader = `
-          uniform sampler2D uDepth;
-          uniform float uRelief;
-          varying vec2 vUv;
-          varying float vDepth;
-          void main() {
-            vUv = uv;
-            float d = texture2D(uDepth, uv).r;
-            vDepth = d;
-            vec3 pos = position + normal * (d * uRelief);
-            gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
-          }
-        `;
+        // Lighting
+        scene.add(new THREE.AmbientLight(0xd8e6f2, 0.55));
+        const keyLight = new THREE.DirectionalLight(0x2cf5a0, 1.25);
+        keyLight.position.set(4, 6, 4);
+        scene.add(keyLight);
+        const rimLight = new THREE.DirectionalLight(0xf0eee9, 0.9);
+        rimLight.position.set(-4, 2, -3);
+        scene.add(rimLight);
 
-        mainMat = new THREE.ShaderMaterial({
-          uniforms: {
-            uMap: { value: texColor },
-            uDepth: { value: texDepth },
-            uRelief: { value: 0.0 },
-            uScan: { value: -0.2 },
-            uScanVis: { value: 0.0 },
-            uLight: { value: new THREE.Vector3(0.25, 0.18, 0.8) },
-            uRelight: { value: 0.25 }
-          },
-          vertexShader,
-          fragmentShader: `
-            uniform sampler2D uMap;
-            uniform sampler2D uDepth;
-            uniform float uScan;
-            uniform float uScanVis;
-            uniform vec3 uLight;
-            uniform float uRelight;
-            varying vec2 vUv;
-            varying float vDepth;
-            void main() {
-              vec3 base = texture2D(uMap, vUv).rgb;
-              float dx = texture2D(uDepth, vUv + vec2(0.004, 0.0)).r - texture2D(uDepth, vUv - vec2(0.004, 0.0)).r;
-              float dy = texture2D(uDepth, vUv + vec2(0.0, 0.004)).r - texture2D(uDepth, vUv - vec2(0.0, 0.004)).r;
-              vec3 n = normalize(vec3(-dx * 4.2, -dy * 4.2, 0.35));
-              float diff = max(dot(n, normalize(uLight)), 0.0);
-              vec3 lit = mix(base, base * (0.48 + diff * 1.15) + vec3(0.06, 0.08, 0.02) * pow(diff, 3.0), uRelight);
-
-              float band = smoothstep(0.024, 0.0, abs((1.0 - vUv.y) - uScan)) * uScanVis;
-              vec3 acid = vec3(0.831, 1.0, 0.247);
-              vec3 col = mix(lit, mix(lit, acid, 0.82), band);
-              float trail = smoothstep(0.22, 0.0, (1.0 - vUv.y) - uScan) * step(uScan, 1.0 - vUv.y) * uScanVis;
-              col = mix(col, vec3(vDepth) * 0.92 + acid * 0.14, trail * 0.35);
-
-              gl_FragColor = vec4(col, 1.0);
-            }
-          `,
-          transparent: true
-        });
-
-        depthMat = new THREE.ShaderMaterial({
-          uniforms: {
-            uDepth: { value: texDepth },
-            uRelief: { value: 0.0 },
-            uAlpha: { value: 0.0 }
-          },
-          vertexShader,
-          fragmentShader: `
-            varying float vDepth;
-            uniform float uAlpha;
-            void main() {
-              vec3 c = mix(vec3(0.05), vec3(0.831, 1.0, 0.247) * 0.85, vDepth);
-              gl_FragColor = vec4(c, uAlpha * (0.15 + vDepth * 0.85));
-            }
-          `,
+        // LAYER 1: Structural Frame (4 floor slabs + perimeter columns + CAD grid base)
+        structGroup = new THREE.Group();
+        const slabGeo = new THREE.BoxGeometry(2.5, 0.08, 2.0);
+        const slabSolidMat = new THREE.MeshStandardMaterial({
+          color: 0x181d25,
+          metalness: 0.4,
+          roughness: 0.65,
           transparent: true,
-          depthWrite: false
+          opacity: 0.88
+        });
+        const slabEdgeMat = new THREE.LineBasicMaterial({ color: 0x5c687a, transparent: true, opacity: 0.72 });
+
+        const levels = [-1.05, -0.35, 0.35, 1.05];
+        levels.forEach((y) => {
+          const m = new THREE.Mesh(slabGeo, slabSolidMat);
+          m.position.y = y;
+          structGroup.add(m);
+          const edges = new THREE.LineSegments(new THREE.EdgesGeometry(slabGeo), slabEdgeMat);
+          edges.position.y = y;
+          structGroup.add(edges);
         });
 
-        wireMat = new THREE.ShaderMaterial({
-          uniforms: {
-            uDepth: { value: texDepth },
-            uRelief: { value: 0.0 },
-            uAlpha: { value: 0.0 }
-          },
-          vertexShader,
-          fragmentShader: `
-            varying float vDepth;
-            uniform float uAlpha;
-            void main() {
-              gl_FragColor = vec4(0.831, 1.0, 0.247, uAlpha * (0.18 + vDepth * 0.65));
-            }
-          `,
-          wireframe: true,
-          transparent: true,
-          depthWrite: false
+        const colGeo = new THREE.BoxGeometry(0.11, 2.2, 0.11);
+        const colEdgeMat = new THREE.LineBasicMaterial({ color: 0x8e95a2, transparent: true, opacity: 0.8 });
+        [
+          [-1.12, -0.86], [0, -0.86], [1.12, -0.86],
+          [-1.12, 0.86], [0, 0.86], [1.12, 0.86]
+        ].forEach(([cx, cz]) => {
+          const col = new THREE.LineSegments(new THREE.EdgesGeometry(colGeo), colEdgeMat);
+          col.position.set(cx, 0, cz);
+          structGroup.add(col);
         });
 
-        mainMesh = new THREE.Mesh(geo, mainMat);
-        depthMesh = new THREE.Mesh(geo, depthMat);
-        wireMesh = new THREE.Mesh(geo, wireMat);
-        group.add(wireMesh);
-        group.add(depthMesh);
-        group.add(mainMesh);
+        const gridHelper = new THREE.GridHelper(3.8, 12, 0x2cf5a0, 0x232933);
+        gridHelper.position.y = -1.25;
+        gridHelper.material.transparent = true;
+        gridHelper.material.opacity = 0.45;
+        structGroup.add(gridHelper);
+        rootGroup.add(structGroup);
+
+        // LAYER 2: MEP Conduit & Piping Network
+        mepGroup = new THREE.Group();
+        mepMat = new THREE.MeshStandardMaterial({
+          color: 0x2cf5a0,
+          emissive: 0x0b4b32,
+          emissiveIntensity: 0.7,
+          metalness: 0.5,
+          roughness: 0.35
+        });
+        const pipeH1 = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 2.4, 14), mepMat);
+        pipeH1.rotation.z = Math.PI / 2;
+        pipeH1.position.set(0, 0.56, 0.28);
+        const pipeH2 = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 1.85, 14), mepMat);
+        pipeH2.rotation.x = Math.PI / 2;
+        pipeH2.position.set(0.35, -0.14, 0);
+        const riser = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 2.15, 14), mepMat);
+        riser.position.set(-0.55, 0, -0.25);
+        const duct = new THREE.Mesh(
+          new THREE.BoxGeometry(2.15, 0.14, 0.24),
+          new THREE.MeshBasicMaterial({ color: 0x2cf5a0, wireframe: true, transparent: true, opacity: 0.68 })
+        );
+        duct.position.set(0.05, 0.12, -0.25);
+        mepGroup.add(pipeH1, pipeH2, riser, duct);
+        rootGroup.add(mepGroup);
+
+        // LAYER 3: AABB Spatial Clash Detection Volume
+        clashGroup = new THREE.Group();
+        const clashGeo = new THREE.BoxGeometry(0.68, 0.56, 0.68);
+        clashBoxMat = new THREE.LineBasicMaterial({ color: 0x2cf5a0, transparent: true, opacity: 0.95 });
+        const clashWire = new THREE.LineSegments(new THREE.EdgesGeometry(clashGeo), clashBoxMat);
+        const clashCore = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.16, 0),
+          new THREE.MeshBasicMaterial({ color: 0x2cf5a0, wireframe: true })
+        );
+        clashGroup.position.set(0.0, 0.56, 0.28);
+        clashGroup.add(clashWire, clashCore);
+        rootGroup.add(clashGroup);
+
         threeReady = true;
 
         function resizeThree() {
           const box = canvas.parentElement.getBoundingClientRect();
           const w = Math.max(240, Math.round(box.width));
-          const h = Math.max(260, Math.round(box.height));
+          const h = Math.max(240, Math.round(box.height));
           renderer.setSize(w, h, false);
           camera.aspect = w / h;
           camera.updateProjectionMatrix();
@@ -430,41 +419,27 @@
         if (finePointer && !reduced) {
           stage.addEventListener("pointermove", (e) => {
             const r = stage.getBoundingClientRect();
-            lightX = ((e.clientX - r.left) / r.width) * 2 - 1;
-            lightY = -(((e.clientY - r.top) / r.height) * 2 - 1);
-            if (mainMat) {
-              mainMat.uniforms.uLight.value.set(lightX * 0.9, lightY * 0.7, 0.65);
-              if (hudLight) {
-                hudLight.textContent = `LIGHT ${lightX >= 0 ? "+" : ""}${lightX.toFixed(2)} ${lightY >= 0 ? "+" : ""}${lightY.toFixed(2)} Z 0.65`;
-              }
+            pointerTiltX = ((e.clientX - r.left) / r.width) * 2 - 1;
+            pointerTiltY = ((e.clientY - r.top) / r.height) * 2 - 1;
+            if (hudLight) {
+              hudLight.textContent = `ORBIT ${pointerTiltX >= 0 ? "+" : ""}${(pointerTiltX * 18).toFixed(1)}° · MEP + AABB`;
+            }
+            if (!window._aboutActive) {
+              rootGroup.rotation.y = -0.62 + pointerTiltX * 0.28;
+              rootGroup.rotation.x = 0.28 + pointerTiltY * 0.14;
               renderer.render(scene, camera);
             }
           });
         }
-
-        // Keep rendering subtly as textures finish decoding
-        setTimeout(resizeThree, 250);
-        setTimeout(resizeThree, 800);
       } catch (_err) {
         threeReady = false;
       }
     }
 
-    // Fallback 2D portrait if WebGL fails
-    if (!threeReady && canvas) {
-      const ctx2d = canvas.getContext("2d");
-      const im = new Image();
-      im.src = "./assets/devendra-lp-portrait.jpg";
-      im.onload = () => {
-        const box = canvas.parentElement.getBoundingClientRect();
-        canvas.width = box.width;
-        canvas.height = box.height;
-        ctx2d.drawImage(im, 0, 0, canvas.width, canvas.height);
-      };
-    }
-
     function applyStoryProgress(p) {
-      // 1. Word-by-word illumination (0.00 -> 0.28)
+      window._aboutActive = p > 0.02 && p < 0.98;
+
+      // 1. Word-by-word statement illumination (0.00 -> 0.28)
       const wordProg = Math.min(1, p / 0.28);
       const litCount = Math.floor(wordProg * words.length);
       words.forEach((w, idx) => w.classList.toggle("on", idx <= litCount));
@@ -476,8 +451,6 @@
         scanBeam.style.opacity = inScan ? "1" : "0";
         scanBeam.style.top = (scanT * 100).toFixed(1) + "%";
       }
-      if (hudTop) hudTop.style.opacity = p >= 0.24 && p <= 0.88 ? "1" : "0";
-      if (hudBot) hudBot.style.opacity = p >= 0.24 && p <= 0.88 ? "1" : "0";
 
       // 3. Exploded Layers + Phases (0.48 -> 0.78)
       const expT = p < 0.48 ? 0 : (p < 0.78 ? Math.sin(((p - 0.48) / 0.30) * Math.PI) : 0);
@@ -497,9 +470,9 @@
       }
 
       if (hudMode) {
-        if (p < 0.48) hudMode.textContent = `SCAN ${String(Math.round(scanT * 100)).padStart(3, "0")}% · DEPTH SAMPLED`;
-        else if (p < 0.80) hudMode.textContent = "3D WIREFRAME RELIEF // EXPLODED";
-        else hudMode.textContent = "RELUMA // NORMAL RELIGHT ACTIVE";
+        if (p < 0.48) hudMode.textContent = `SCAN ${String(Math.round(scanT * 100)).padStart(3, "0")}% · BIM GEOMETRY`;
+        else if (p < 0.80) hudMode.textContent = "3D BIM CORE // EXPLODED LAYERS";
+        else hudMode.textContent = "CLASH SOLVER // AABB ACTIVE";
       }
       if (hudLayer) {
         hudLayer.textContent = expT > 0.1 ? "Z-STACK // 3 LAYERS" : "Z-STACK // LOCKED";
@@ -514,25 +487,16 @@
         st.classList.toggle("is-vis", p >= 0.82 + i * 0.03);
       });
 
-      // Update Three.js Uniforms & Meshes
+      // Animate 3D BIM Building & Exploded MEP / AABB Clash Volume
       if (threeReady && renderer && scene && camera) {
-        const reliefAmt = Math.min(0.42, (p > 0.28 ? Math.min(1, (p - 0.28) / 0.25) : 0) * 0.42);
-        mainMat.uniforms.uRelief.value = reliefAmt;
-        depthMat.uniforms.uRelief.value = reliefAmt;
-        wireMat.uniforms.uRelief.value = reliefAmt;
+        rootGroup.rotation.y = -0.62 + p * Math.PI * 1.15 + pointerTiltX * 0.22;
+        rootGroup.rotation.x = 0.28 + expT * 0.16 + pointerTiltY * 0.1;
 
-        mainMat.uniforms.uScan.value = scanT;
-        mainMat.uniforms.uScanVis.value = inScan ? 1.0 : 0.0;
-        mainMat.uniforms.uRelight.value = p > 0.72 ? 0.92 : 0.25;
-
-        wireMat.uniforms.uAlpha.value = Math.max(expT * 0.88, inScan ? scanT * 0.55 : 0);
-        depthMat.uniforms.uAlpha.value = expT * 0.85;
-
-        group.rotation.y = expT * -0.44 + (showStats ? Math.sin((p - 0.82) * 10) * 0.08 : 0);
-        group.rotation.x = expT * 0.12;
-        mainMesh.position.z = expT * 0.52;
-        depthMesh.position.z = 0;
-        wireMesh.position.z = -expT * 0.52;
+        structGroup.position.y = -expT * 0.42;
+        mepGroup.position.y = expT * 0.18;
+        clashGroup.position.y = 0.56 + expT * 0.72;
+        clashGroup.rotation.y = p * Math.PI * 2;
+        clashBoxMat.opacity = 0.55 + Math.max(expT, inScan ? 0.45 : 0.2) * 0.45;
 
         renderer.render(scene, camera);
       }
@@ -548,12 +512,9 @@
         onUpdate: (self) => applyStoryProgress(self.progress)
       });
     } else {
-      // Static clean fallback for mobile or reduced-motion
       words.forEach((w) => w.classList.add("on"));
       stats.forEach((s) => s.classList.add("is-vis"));
-      if (threeReady && mainMat) {
-        mainMat.uniforms.uRelief.value = 0.22;
-        mainMat.uniforms.uRelight.value = 0.6;
+      if (threeReady && renderer && scene && camera) {
         renderer.render(scene, camera);
       }
     }
@@ -670,12 +631,12 @@
       {
         body: "At BMSI, deployed a company-wide Project Tracker, daily native C# Electrical Automation Suite, and BIM Spool Generator—replacing fragmented spreadsheets and manual shop drafting across engineering teams.",
         auth: "BMSI Engineering Deployment · Gurugram",
-        role: "Part-Time BIM Automation Consultant · 2026 – Present"
+        role: "BIM Automation Consultant · 2026 – Present"
       },
       {
         body: "For Jumeirah Island, Dubai, engineered a real-time Digital Twin with GPU-instanced crowd rendering (1,000+ workers, Mode: INSTANCED), green/red PPE helmet & vest detection, Shoring/Site/Master phase views, and Groq AI reporting.",
         auth: "Codeus IT Solution · Jumeirah Island, Dubai",
-        role: "Part-Time BIM Developer · 2026 – Present"
+        role: "BIM Developer · 2026 – Present"
       },
       {
         body: "ClashDetective Pro prunes ~95% of false clash candidates via AABB spatial filtering and generates LLaMA-3 resolution strategies in <1 second; MEPFamily Forge outputs parametric .rfa geometry in ~15 seconds from a single photo.",
