@@ -71,8 +71,8 @@
     const targetSize = Math.max(82, Math.min(360, (availW / measuredW) * 220 * 0.98));
 
     const topPos = window.innerWidth > 900
-      ? Math.max(96, heroLeft.clientHeight * 0.145)
-      : Math.max(88, heroLeft.clientHeight * 0.145);
+      ? Math.max(92, heroLeft.clientHeight * 0.135)
+      : Math.max(66, heroLeft.clientHeight * 0.105);
 
     nameEl.style.fontSize = targetSize + "px";
     nameEl.style.left = padL + "px";
@@ -181,44 +181,67 @@
       checkPast();
     }
 
+    // Category Filter Buttons (Always active even under reduced motion or offline GSAP)
+    const filterBtns = Array.from(document.querySelectorAll(".wk-fbtn[data-filter]"));
+    const allWorkCards = Array.from(document.querySelectorAll(".wkc"));
+    const countBadge = document.querySelector("[data-wk-count]");
+    if (filterBtns.length && allWorkCards.length) {
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cat = btn.getAttribute("data-filter") || "all";
+          filterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          const shown = [];
+          allWorkCards.forEach((card) => {
+            const match = cat === "all" || card.getAttribute("data-cat") === cat;
+            if (match) {
+              card.removeAttribute("hidden");
+              shown.push(card);
+            } else {
+              card.setAttribute("hidden", "");
+            }
+          });
+          if (countBadge) {
+            countBadge.textContent = String(shown.length).padStart(2, "0");
+          }
+          if (hasGSAP && shown.length && !reduced) {
+            window.gsap.fromTo(
+              shown,
+              { opacity: 0, y: 18 },
+              { opacity: 1, y: 0, duration: 0.52, ease: "expo.out", stagger: 0.04, overwrite: true }
+            );
+          }
+          if (hasGSAP && typeof window.ScrollTrigger !== "undefined") {
+            window.ScrollTrigger.refresh();
+          }
+        });
+      });
+    }
+
     if (!hasGSAP || reduced) return;
 
     const gsap = window.gsap;
     const ScrollTrigger = window.ScrollTrigger;
 
-    // 3A. Sticky Stacking Work Cards scale & dim
-    if (window.innerWidth > 1000) {
-      const cards = gsap.utils.toArray(".wkc");
-      cards.forEach((card, i) => {
-        const next = cards[i + 1];
-        if (!next) return;
-        const inner = card.querySelector(".wkc-in");
-        const dim = card.querySelector(".wkc-dim");
-
-        gsap.to(inner, {
-          scale: 0.93,
-          ease: "none",
-          scrollTrigger: {
-            trigger: next,
-            start: "top bottom",
-            end: "top 96px",
-            scrub: true
-          }
-        });
-        if (dim) {
-          gsap.to(dim, {
-            opacity: 0.55,
-            ease: "none",
-            scrollTrigger: {
-              trigger: next,
-              start: "top bottom",
-              end: "top 96px",
-              scrub: true
-            }
-          });
-        }
+    // 3A. Work Grid Batch Entrance
+    const workCards = gsap.utils.toArray(".wkc");
+    const revealBatch = (batch) => {
+      const vis = batch.filter((c) => !c.hasAttribute("hidden"));
+      if (vis.length === 0) return;
+      gsap.to(vis, {
+        opacity: 1,
+        y: 0,
+        duration: 0.85,
+        ease: "expo.out",
+        stagger: 0.07,
+        overwrite: "auto"
       });
-    }
+    };
+    gsap.set(workCards, { opacity: 0, y: 24 });
+    ScrollTrigger.batch(workCards, {
+      start: "top 95%",
+      onEnter: revealBatch,
+      onEnterBack: revealBatch
+    });
 
     // 3B. Work Card Number Counters ([data-count])
     gsap.utils.toArray("[data-count]").forEach((el) => {
@@ -243,19 +266,21 @@
     });
 
     // 3C. Process Bento Grid Stagger Batch Reveal
-    gsap.set(".b2", { opacity: 0, y: 40 });
+    const revealBento = (batch) => {
+      gsap.to(batch, {
+        opacity: 1,
+        y: 0,
+        duration: 0.95,
+        ease: "expo.out",
+        stagger: 0.08,
+        overwrite: "auto"
+      });
+    };
+    gsap.set(".b2", { opacity: 0, y: 32 });
     ScrollTrigger.batch(".b2", {
-      start: "top 88%",
-      once: true,
-      onEnter: (batch) => {
-        gsap.to(batch, {
-          opacity: 1,
-          y: 0,
-          duration: 1.05,
-          ease: "expo.out",
-          stagger: 0.09
-        });
-      }
+      start: "top 92%",
+      onEnter: revealBento,
+      onEnterBack: revealBento
     });
 
     // 3D. Cursor Image Trail in Intro Section ([data-trail])
@@ -324,7 +349,7 @@
       let prevVisible = false;
 
       rows.forEach((row, i) => {
-        row.addEventListener("pointerenter", () => {
+        const activateRow = () => {
           if (ixHl) {
             gsap.to(ixHl, {
               y: row.offsetTop,
@@ -342,9 +367,14 @@
           if (prevImg && row.getAttribute("data-img")) {
             prevImg.src = row.getAttribute("data-img");
           }
+        };
+
+        row.addEventListener("pointerenter", () => {
+          activateRow();
           prevVisible = true;
           if (prevEl) gsap.to(prevEl, { opacity: 1, scale: 1, duration: 0.25 });
         });
+        row.addEventListener("focus", activateRow);
       });
 
       ixBox.addEventListener("pointerleave", () => {
@@ -666,14 +696,14 @@
     document.getElementById("pm-img").alt = p.title;
     const ul = document.getElementById("pm-bullets");
     ul.innerHTML = p.bullets.map((b) => `<li>${b}</li>`).join("");
-    pmodal.classList.add("is-open");
-    if (lenis) lenis.stop();
+    if (typeof pmodal.showModal === "function" && !pmodal.open) {
+      pmodal.showModal();
+    }
   }
 
   function closeProjectModal() {
-    if (!pmodal) return;
-    pmodal.classList.remove("is-open");
-    if (lenis) lenis.start();
+    if (!pmodal || !pmodal.open) return;
+    pmodal.close();
   }
 
   document.querySelectorAll("[data-open-project]").forEach((btn) => {
@@ -684,14 +714,19 @@
   });
 
   if (pmClose) pmClose.addEventListener("click", closeProjectModal);
-  if (pmodal) {
-    pmodal.addEventListener("click", (e) => {
-      if (e.target === pmodal) closeProjectModal();
+  if (pmodal && !("closedBy" in HTMLDialogElement.prototype)) {
+    const outside = (e, dialog) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    pmodal.addEventListener("pointerdown", (e) => { pressedOutside = outside(e, pmodal); });
+    pmodal.addEventListener("pointerup", (e) => {
+      if (pressedOutside && outside(e, pmodal)) closeProjectModal();
     });
   }
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      closeProjectModal();
       closeMega();
       closeMobileDrawer();
     }

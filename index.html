@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#C4572D" />
+  <meta name="theme-color" content="#1945D8" />
   <title>Devendra Gupta — BIM Automation Developer | Revit API &amp; C# | AI for Construction</title>
   <meta name="description"
     content="BIM Automation Developer &amp; Revit API C# Specialist building ClashDetective Pro, MEPFamily Forge, Spool Generators, Electrical Suites, CAD DXF converters, and Jobsite Digital Twins." />
@@ -35,6 +35,8 @@
 </head>
 
 <body class="ah-home">
+
+  <div class="scroll-prog" aria-hidden="true"></div>
 
   <!-- PRELOADER -->
   <div class="preloader" id="preloader" aria-hidden="true">
@@ -174,10 +176,13 @@
   <div class="ahw" id="top">
     <section class="ah-hero" aria-label="Hero">
       <div class="ah-left">
-        <a href="#top" class="ah-logo">
-          <img src="./assets/devendra-avatar.jpg" alt="Devendra Gupta" />
-          <span>Devendra</span>
-        </a>
+        <div class="ah-top-bar">
+          <a href="#top" class="ah-logo">
+            <img src="./assets/devendra-avatar.jpg" alt="Devendra Gupta" />
+            <span>Devendra</span>
+          </a>
+          <span class="ah-coord">JUT · BMSI · DUBAI // BIM + AI</span>
+        </div>
 
         <button type="button" class="ah-mob-menu" data-mob-open aria-label="Open menu">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -290,7 +295,7 @@
 
     <div class="wrap">
       <h2 id="intro-h" class="stmt">
-        Manual BIM work costs teams days. <span class="mute">I automate it into one click.</span>
+        Manual BIM work costs teams days. <span class="acc-word">I automate it</span> <span class="mute">into one click.</span>
       </h2>
 
       <div class="plats" aria-label="Core Technologies">
@@ -346,16 +351,19 @@
 
       <div class="cols">
         <div>
+          <span class="col-idx">01 / DELIVERABLES</span>
           <h3>What I deliver</h3>
           <p>Native C# &amp; WPF Revit 2026 add-ins (ClashDetective Pro, MEPFamily Forge, Electrical &amp; Spool tools),
             Node.js floor-plan-to-DXF converters, and GPU-instanced Digital Twins.</p>
         </div>
         <div>
+          <span class="col-idx">02 / CLIENTS</span>
           <h3>Who hires me</h3>
           <p>Engineering firms (BMSI all-team tracker &amp; electrical tools), Dubai Digital Twin developers (Codeus IT),
             and AEC teams replacing multi-hour manual drafting.</p>
         </div>
         <div>
+          <span class="col-idx">03 / IMPACT</span>
           <h3>Proven speedups</h3>
           <p>15s photo-to-.rfa families, &lt;60s hand-drawn floor plan to layered DXF (vs 3–5h), 95% AABB clash pruning
             with &lt;1s AI fixes, and 2–3 day RFI cycles cut to minutes.</p>
@@ -366,23 +374,40 @@
   </section>
 
   <!-- ========================================================================
-       SECTION 3: SELECTED WORK — STICKY STACKING CARDS (#works)
+       SECTION 3: SELECTED WORK — FILTERABLE EDITORIAL SHOWCASE (#works)
        ======================================================================== -->
   <section class="works" id="works">
     <div class="wrap">
       <div class="sec-head">
         <div>
           <span class="eyebrow">All Shipped Engineering Systems &amp; Client Deliverables</span>
-          <h2 class="sec-h2">Selected work<sup>14</sup></h2>
+          <h2 class="sec-h2">Selected work<sup data-wk-count>14</sup></h2>
         </div>
-        <span class="mono" style="color:var(--mute);">Every shipped tool &amp; project · Click any card for full specs</span>
+        <span class="mono" style="color:var(--mute);">Click any project to inspect architecture &amp; specs</span>
       </div>
 
-      <div class="wk-stack">
-        <!-- Card 1: ClashDetective Pro -->
-        <article class="wkc is-white" style="--i:0" data-project-card>
+      <div class="wk-filters" role="group" aria-label="Filter projects by category">
+        <button type="button" class="wk-fbtn" data-filter="all" aria-pressed="true">
+          <span>All Systems</span><span class="wk-fcnt">14</span>
+        </button>
+        <button type="button" class="wk-fbtn" data-filter="revit" aria-pressed="false">
+          <span>Revit &amp; C#</span><span class="wk-fcnt">05</span>
+        </button>
+        <button type="button" class="wk-fbtn" data-filter="ai" aria-pressed="false">
+          <span>AI &amp; Vision</span><span class="wk-fcnt">04</span>
+        </button>
+        <button type="button" class="wk-fbtn" data-filter="twin" aria-pressed="false">
+          <span>Digital Twins &amp; IoT</span><span class="wk-fcnt">02</span>
+        </button>
+        <button type="button" class="wk-fbtn" data-filter="ops" aria-pressed="false">
+          <span>BIM &amp; Ops</span><span class="wk-fcnt">03</span>
+        </button>
+      </div>
+
+      <div class="wk-grid" id="wk-grid">
+        <!-- Card 1: ClashDetective Pro (Flagship Wide) -->
+        <article class="wkc is-wide is-white" data-cat="revit" data-project-card>
           <div class="wkc-in">
-            <div class="wkc-dim"></div>
             <div class="wkc-body">
               <div>
                 <div class="wkc-meta">
@@ -420,9 +445,11 @@
         </article>
 
         <!-- Card 2: BMSI Electrical Automation Suite -->
-        <article class="wkc is-dark" style="--i:1" data-project-card>
+        <article class="wkc is-dark" data-cat="revit" data-project-card>
           <div class="wkc-in">
-            <div class="wkc-dim"></div>
+            <div class="wkc-vis">
+              <img src="./assets/proj-electrical-suite.jpg" alt="Electrical Automation Suite for Revit in C#" loading="lazy" />
+            </div>
             <div class="wkc-body">
               <div>
                 <div class="wkc-meta">
@@ -453,16 +480,15 @@
                 </button>
               </div>
             </div>
-            <div class="wkc-vis">
-              <img src="./assets/proj-electrical-suite.jpg" alt="Electrical Automation Suite for Revit in C#" loading="lazy" />
-            </div>
           </div>
         </article>
 
         <!-- Card 3: BIM Spool Generation Tool -->
-        <article class="wkc is-stone" style="--i:2" data-project-card>
+        <article class="wkc is-stone" data-cat="revit" data-project-card>
           <div class="wkc-in">
-            <div class="wkc-dim"></div>
+            <div class="wkc-vis">
+              <img src="./assets/bento-script.jpg" alt="Automated Spool Drawing Generation Tool" loading="lazy" />
+            </div>
             <div class="wkc-body">
               <div>
                 <div class="wkc-meta">
@@ -492,16 +518,15 @@
                 </button>
               </div>
             </div>
-            <div class="wkc-vis">
-              <img src="./assets/bento-script.jpg" alt="Automated Spool Drawing Generation Tool" loading="lazy" />
-            </div>
           </div>
         </article>
 
         <!-- Card 4: BMSI Company-Wide Project Tracker -->
-        <article class="wkc is-orange" style="--i:3" data-project-card>
+        <article class="wkc is-orange" data-cat="ops" data-project-card>
           <div class="wkc-in">
-            <div class="wkc-dim"></div>
+            <div class="wkc-vis">
+              <img src="./assets/proc-bim-studio.jpg" alt="BMSI Company-Wide Engineering Project Tracker" loading="lazy" />
+            </div>
             <div class="wkc-body">
               <div>
                 <div class="wkc-meta">
@@ -531,16 +556,12 @@
                 </button>
               </div>
             </div>
-            <div class="wkc-vis">
-              <img src="./assets/proc-bim-studio.jpg" alt="BMSI Company-Wide Engineering Project Tracker" loading="lazy" />
-            </div>
           </div>
         </article>
 
-        <!-- Card 5: Jumeirah Island, Dubai Jobsite Digital Twin -->
-        <article class="wkc is-white" style="--i:4" data-project-card>
+        <!-- Card 5: Jumeirah Island, Dubai Jobsite Digital Twin (Flagship Wide) -->
+        <article class="wkc is-wide is-white" data-cat="twin" data-project-card>
           <div class="wkc-in">
-            <div class="wkc-dim"></div>
             <div class="wkc-body">
               <div>
                 <div class="wkc-meta">
@@ -578,9 +599,11 @@
         </article>
 
         <!-- Card 6: MEPFamily Forge -->
-        <article class="wkc is-dark" style="--i:5" data-project-card>
+        <article class="wkc is-dark" data-cat="revit" data-project-card>
           <div class="wkc-in">
-            <div class="wkc-dim"></div>
+            <div class="wkc-vis">
+              <img src="./assets/proj-ifc-mep.jpg" alt="MEPFamily Forge Parametric Revit 2026 Family Generator" loading="lazy" />
+            </div>
             <div class="wkc-body">
               <div>
                 <div class="wkc-meta">
@@ -610,16 +633,15 @@
                 </button>
               </div>
             </div>
-            <div class="wkc-vis">
-              <img src="./assets/proj-ifc-mep.jpg" alt="MEPFamily Forge Parametric Revit 2026 Family Generator" loading="lazy" />
-            </div>
           </div>
         </article>
 
         <!-- Card 7: Hand-Drawn Floor Plan to CAD Converter -->
-        <article class="wkc is-stone" style="--i:6" data-project-card>
+        <article class="wkc is-stone" data-cat="ai" data-project-card>
           <div class="wkc-in">
-            <div class="wkc-dim"></div>
+            <div class="wkc-vis">
+              <img src="./assets/proj-revit-copilot.jpg" alt="Hand-Drawn Floor Plan to CAD DXF Converter" loading="lazy" />
+            </div>
             <div class="wkc-body">
               <div>
                 <div class="wkc-meta">
@@ -649,16 +671,15 @@
                 </button>
               </div>
             </div>
-            <div class="wkc-vis">
-              <img src="./assets/proj-revit-copilot.jpg" alt="Hand-Drawn Floor Plan to CAD DXF Converter" loading="lazy" />
-            </div>
           </div>
         </article>
 
         <!-- Card 8: Clash-to-RFI Automation System -->
-        <article class="wkc is-orange" style="--i:7" data-project-card>
+        <article class="wkc is-orange" data-cat="ai" data-project-card>
           <div class="wkc-in">
-            <div class="wkc-dim"></div>
+            <div class="wkc-vis">
+              <img src="./assets/proj-clash-rfi.jpg" alt="Clash-to-RFI Automation System Three.js & n8n" loading="lazy" />
+            </div>
             <div class="wkc-body">
               <div>
                 <div class="wkc-meta">
@@ -688,16 +709,15 @@
                 </button>
               </div>
             </div>
-            <div class="wkc-vis">
-              <img src="./assets/proj-clash-rfi.jpg" alt="Clash-to-RFI Automation System Three.js & n8n" loading="lazy" />
-            </div>
           </div>
         </article>
 
         <!-- Card 9: AI Digital Twin — Single-Room IoT Prototype -->
-        <article class="wkc is-white" style="--i:8" data-project-card>
+        <article class="wkc is-white" data-cat="twin" data-project-card>
           <div class="wkc-in">
-            <div class="wkc-dim"></div>
+            <div class="wkc-vis">
+              <img src="./assets/proj-digital-twin.jpg" alt="ESP32 MQTT InfluxDB Single-Room AI Digital Twin" loading="lazy" />
+            </div>
             <div class="wkc-body">
               <div>
                 <div class="wkc-meta">
@@ -727,16 +747,15 @@
                 </button>
               </div>
             </div>
-            <div class="wkc-vis">
-              <img src="./assets/proj-digital-twin.jpg" alt="ESP32 MQTT InfluxDB Single-Room AI Digital Twin" loading="lazy" />
-            </div>
           </div>
         </article>
 
         <!-- Card 10: BIM AI Assistant (RAG) -->
-        <article class="wkc is-dark" style="--i:9" data-project-card>
+        <article class="wkc is-dark" data-cat="ai" data-project-card>
           <div class="wkc-in">
-            <div class="wkc-dim"></div>
+            <div class="wkc-vis">
+              <img src="./assets/proj-bim-rag.jpg" alt="BIM AI Assistant RAG 2333 Pages" loading="lazy" />
+            </div>
             <div class="wkc-body">
               <div>
                 <div class="wkc-meta">
@@ -766,16 +785,15 @@
                 </button>
               </div>
             </div>
-            <div class="wkc-vis">
-              <img src="./assets/proj-bim-rag.jpg" alt="BIM AI Assistant RAG 2333 Pages" loading="lazy" />
-            </div>
           </div>
         </article>
 
         <!-- Card 11: AI Copilot for Autodesk Revit (v0.15) -->
-        <article class="wkc is-stone" style="--i:10" data-project-card>
+        <article class="wkc is-stone" data-cat="ai" data-project-card>
           <div class="wkc-in">
-            <div class="wkc-dim"></div>
+            <div class="wkc-vis">
+              <img src="./assets/proj-revit-copilot.jpg" alt="AI Copilot for Autodesk Revit v0.15" loading="lazy" />
+            </div>
             <div class="wkc-body">
               <div>
                 <div class="wkc-meta">
@@ -805,16 +823,15 @@
                 </button>
               </div>
             </div>
-            <div class="wkc-vis">
-              <img src="./assets/proj-revit-copilot.jpg" alt="AI Copilot for Autodesk Revit v0.15" loading="lazy" />
-            </div>
           </div>
         </article>
 
         <!-- Card 12: IFCAlignmentManager -->
-        <article class="wkc is-orange" style="--i:11" data-project-card>
+        <article class="wkc is-orange" data-cat="revit" data-project-card>
           <div class="wkc-in">
-            <div class="wkc-dim"></div>
+            <div class="wkc-vis">
+              <img src="./assets/proj-ifc-mep.jpg" alt="IFCAlignmentManager Open Source Revit 2026 Add-in" loading="lazy" />
+            </div>
             <div class="wkc-body">
               <div>
                 <div class="wkc-meta">
@@ -844,16 +861,15 @@
                 </button>
               </div>
             </div>
-            <div class="wkc-vis">
-              <img src="./assets/proj-ifc-mep.jpg" alt="IFCAlignmentManager Open Source Revit 2026 Add-in" loading="lazy" />
-            </div>
           </div>
         </article>
 
         <!-- Card 13: Revit Portfolio (12 Models) -->
-        <article class="wkc is-white" style="--i:12" data-project-card>
+        <article class="wkc is-white" data-cat="ops" data-project-card>
           <div class="wkc-in">
-            <div class="wkc-dim"></div>
+            <div class="wkc-vis">
+              <img src="./assets/proc-bim-studio.jpg" alt="12 Self-Taught Autodesk Revit Structural Models" loading="lazy" />
+            </div>
             <div class="wkc-body">
               <div>
                 <div class="wkc-meta">
@@ -883,16 +899,15 @@
                 </button>
               </div>
             </div>
-            <div class="wkc-vis">
-              <img src="./assets/proc-bim-studio.jpg" alt="12 Self-Taught Autodesk Revit Structural Models" loading="lazy" />
-            </div>
           </div>
         </article>
 
         <!-- Card 14: Lead Generation Tool & Chrome Data Exporter -->
-        <article class="wkc is-dark" style="--i:13" data-project-card>
+        <article class="wkc is-dark" data-cat="ops" data-project-card>
           <div class="wkc-in">
-            <div class="wkc-dim"></div>
+            <div class="wkc-vis">
+              <img src="./assets/bento-script.jpg" alt="Lead Generation Tool & Chrome Extension Data Exporter" loading="lazy" />
+            </div>
             <div class="wkc-body">
               <div>
                 <div class="wkc-meta">
@@ -921,9 +936,6 @@
                   </span>
                 </button>
               </div>
-            </div>
-            <div class="wkc-vis">
-              <img src="./assets/bento-script.jpg" alt="Lead Generation Tool & Chrome Extension Data Exporter" loading="lazy" />
             </div>
           </div>
         </article>
@@ -1448,13 +1460,13 @@
   </footer>
 
   <!-- PROJECT DETAIL MODAL -->
-  <div class="pmodal" id="pmodal" role="dialog" aria-modal="true" aria-labelledby="pm-title">
-    <div class="pmodal-box" data-lenis-prevent>
+  <dialog class="pmodal" id="pmodal" closedby="any" aria-labelledby="pm-title" data-lenis-prevent>
+    <div class="pmodal-box">
       <div class="pmodal-head">
         <div>
           <span class="mono" id="pm-tag" style="color:var(--acc); font-weight:600;"></span>
-          <h3 id="pm-title"
-            style="font:620 clamp(1.8rem, 3vw, 2.8rem)/1 var(--f); letter-spacing:-.045em; margin:8px 0 6px;"></h3>
+          <h2 id="pm-title"
+            style="font:620 clamp(1.8rem, 3vw, 2.7rem)/1.02 var(--f); letter-spacing:-.045em; margin:8px 0 6px;"></h2>
           <div class="mono" id="pm-stack" style="color:var(--mute);"></div>
         </div>
         <button type="button" class="pmodal-close" id="pmodal-close" aria-label="Close modal">✕</button>
@@ -1462,7 +1474,7 @@
       <img class="pmodal-img" id="pm-img" src="" alt="" />
       <ul class="pmodal-bullets" id="pm-bullets"></ul>
     </div>
-  </div>
+  </dialog>
 
   <!-- Libraries (Lenis + GSAP + ScrollTrigger) -->
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
