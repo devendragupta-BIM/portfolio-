@@ -1269,7 +1269,7 @@ section[id], .intro, .me, .cv, .closing {
 @media (min-width: 1001px) {
   .wkc {
     position: sticky;
-    top: calc(84px + var(--i, 0) * 14px);
+    top: calc(84px + var(--i, 0) * 6px);
   }
 }
 

@@ -499,7 +499,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 8. PROJECT CASE STUDY MODAL (UPDATED RESUME PROJECTS IN DETAIL)
+  // 8. PROJECT CASE STUDY MODAL (ALL 14 SHIPPED SYSTEMS IN DETAIL)
   // ------------------------------------------------------------------------
   const PROJECTS = {
     "clash-detective": {
@@ -515,72 +515,140 @@
       ]
     },
     "electrical-suite": {
-      tag: "BMSI Production Systems · C# Visual Studio & Revit API",
-      title: "Electrical Automation Suite, Spool Generator & Project Tracker",
-      stack: "C# · Visual Studio · Revit API · Automated Spooling · Team Tracker",
+      tag: "BMSI Daily Tooling · C# Visual Studio & Revit API",
+      title: "Electrical Automation Suite for Revit",
+      stack: "C# · Visual Studio · Revit API · Conduit QA · Schedules",
       img: "assets/proj-electrical-suite.jpg",
       bullets: [
-        "Designed and built a full Electrical Automation Suite for Revit natively in C# using Visual Studio and the Revit API; used daily by the electrical team at BMSI for conduit bend/spacing checks and schedule automation.",
-        "Built a Spool Generation Tool that automatically produces production-ready piping/conduit spool drawings directly from the BIM model, eliminating manual spool drafting.",
-        "Built and deployed a company-wide Project Tracker now used by all engineering teams at BMSI to track task status, assignments, and deadlines, replacing manual spreadsheet-based tracking.",
-        "Perform active BIM model QA, clash detection, and LOD compliance checks across live projects."
+        "Designed and built natively in C# using Visual Studio and the Autodesk Revit API.",
+        "Used daily by the electrical engineering team at BMSI for automated conduit bend checks, spacing clearance checks, and Excel-to-schedule automation."
       ]
     },
-    "ifc-mep": {
-      tag: "Autodesk Revit 2026 · C# · WPF · Groq Vision AI",
-      title: "MEPFamily Forge & IFCAlignmentManager",
-      stack: "C# · Revit 2026 API · Groq Vision AI · WPF Dockable Panel · Open Source",
-      img: "assets/proj-ifc-mep.jpg",
+    "spool-tool": {
+      tag: "BMSI Production Tool · C# & Revit API",
+      title: "Spool Generation Tool",
+      stack: "C# · Revit API · Automated Piping & Conduit Spools",
+      img: "assets/bento-script.jpg",
       bullets: [
-        "MEPFamily Forge: Native Revit 2026 add-in that generates a fully parametric .rfa family from a single product photo in ~15 seconds.",
-        "Groq Vision AI analyses the product image and returns a parametric schema; the Revit Family API builds reference planes, instance/type parameters with formulas, multiple family types, and category-correct 3D geometry.",
-        "WPF dockable panel runs inside Revit; output loads directly into the open project — real native geometry, not an imported mesh.",
-        "IFCAlignmentManager: Free, open-source Autodesk Revit 2026 add-in (C#, Revit API) that aligns IFC consultant models to a host project's shared coordinate system in seconds with one-click undo."
+        "Automatically produces production-ready piping and conduit spool drawings directly from the live Autodesk Revit BIM model.",
+        "Eliminates tedious manual spool sheet creation, tagging, and view cropping for MEP engineering deliverables at BMSI."
       ]
     },
-    "digital-twin": {
-      tag: "Dubai Construction Twin & Hardware ESP32 Prototype",
-      title: "Jumeirah Island Jobsite Twin & Single-Room ESP32 IoT Digital Twin",
-      stack: "Three.js · GPU Instancing · Python · ESP32 · MQTT · InfluxDB · LangChain · Groq",
+    "project-tracker": {
+      tag: "Company-Wide Operations · BMSI, Gurugram",
+      title: "BMSI Company-Wide Project Tracker",
+      stack: "Engineering Ops · Task & Deadline Tracking · All-Team Deployment",
+      img: "assets/proc-bim-studio.jpg",
+      bullets: [
+        "Built and deployed a company-wide Project Tracker now used by all engineering teams at BMSI to track task status, assignments, and deadlines.",
+        "Replaced fragmented manual spreadsheet-based tracking across active multi-discipline engineering projects."
+      ]
+    },
+    "jumeirah-twin": {
+      tag: "Codeus IT Solution · Jumeirah Island, Dubai",
+      title: "Real-Time Construction Site Digital Twin",
+      stack: "Three.js · GPU-Instanced Crowd · PPE Safety AI · Shoring/Site/Master · Groq AI",
       img: "assets/proj-digital-twin.jpg",
       bullets: [
-        "Jumeirah Island, Dubai (Codeus IT Solution): Real-time construction site Digital Twin combining the BIM model with live workforce visualization across multi-phase views (Shoring / Site / Master) and Groq AI client reporting.",
-        "GPU-instanced crowd-rendering pipeline — individual walking figures for small sites, GPU-instanced rendering for large sites (Mode: INSTANCED) — tested smoothly at 1,000+ simulated workers with live green/red PPE helmet + vest compliance monitoring.",
-        "Architected cleanly so mock input (manual spawn/click) swaps seamlessly for live cameras, sensors, and PPE trackers with zero changes to core twin logic.",
-        "AI Digital Twin Single-Room IoT Prototype (collaborator: Kajal Kumari, hardware/sensor integration): ESP32 sensors (temp, humidity, air quality, vibration, occupancy) polled every 5s over MQTT into InfluxDB rolling-window storage with anomaly thresholds, live 3D twin sync, LLM tool-calling query layer, and encrypted outbound demo tunnel."
+        "Built a real-time construction site Digital Twin for Jumeirah Island, Dubai combining the BIM model with live workforce visualization.",
+        "Engineered a scalable crowd-rendering pipeline — individual walking figures for small sites, GPU-instanced rendering for large sites (Mode: INSTANCED) — tested smoothly at 1,000+ simulated workers.",
+        "Implemented real-time PPE compliance visualization (helmet + vest detection), color-coding each worker green (compliant) or red (violation) for instant site safety monitoring.",
+        "Architected so mock input swaps seamlessly for live camera, sensor, and PPE tracker feeds with zero core logic changes; includes Shoring/Site/Master phase views and Groq AI client reporting."
       ]
     },
-    "cad-copilot": {
-      tag: "Node.js CAD Automation & Generative Revit Copilot v0.15",
-      title: "Hand-Drawn Floor Plan to CAD Converter & AI Copilot (v0.15)",
-      stack: "Node.js · Groq Vision API · dxf-writer · Python · Revit API · Generative AI",
+    "mep-forge": {
+      tag: "Autodesk Revit 2026 · C# · Groq Vision AI · WPF",
+      title: "MEPFamily Forge",
+      stack: "C# · Revit 2026 Family API · Groq Vision AI · WPF Dockable Panel",
+      img: "assets/proj-ifc-mep.jpg",
+      bullets: [
+        "Native Revit 2026 add-in that generates a fully parametric .rfa family from a single product photo in ~15 seconds.",
+        "Groq Vision AI analyses the image and returns a parametric schema; the Revit Family API builds reference planes, instance/type parameters with formulas, multiple family types, and category-correct 3D geometry.",
+        "WPF dockable panel runs inside Revit; output loads directly into the open project — real native geometry, not an imported mesh."
+      ]
+    },
+    "cad-converter": {
+      tag: "Node.js · Groq Vision API · dxf-writer",
+      title: "Hand-Drawn Floor Plan to CAD Converter",
+      stack: "Node.js · Groq Vision API · dxf-writer · CAD Layers (DXF / SVG / PNG)",
       img: "assets/proj-revit-copilot.jpg",
       bullets: [
-        "Hand-Drawn Floor Plan to CAD Converter: Converts scanned hand-drawn floor plans (dimensions, room labels, door/window swings, structural notes) into a layered, editable CAD file (DXF/SVG/PNG) in under 60 seconds.",
-        "Groq Vision AI extracts dimensions and annotations onto proper CAD layers (A-WALL, A-DOOR, A-WINDOW, A-DIM, A-FIXTURE), replacing a 3–5 hour manual tracing workflow per sheet.",
-        "AI Copilot for Autodesk Revit (v0.15): 30+ feature Revit Copilot delivering model health scoring, clash detection with auto-fix, smart renumbering, auto-dimension/tag/join cleanup, generative MEP routing with code clearance zones, and 2D floorplan-to-3D Revit conversion."
+        "Converts scanned hand-drawn floor plans (dimensions, room labels, door/window swings, structural notes) into a layered, editable CAD file (DXF/SVG/PNG) in under 60 seconds.",
+        "Groq Vision AI extracts dimensions and annotations onto proper CAD layers (A-WALL, A-DOOR, A-WINDOW, A-DIM, A-FIXTURE).",
+        "Replaces a 3–5 hour manual CAD tracing workflow per sheet."
       ]
     },
     "clash-rfi": {
-      tag: "Python · Groq AI · n8n · Three.js · ChromaDB",
-      title: "Clash-to-RFI Automation & BIM AI Assistant (RAG)",
-      stack: "Python · Groq AI · n8n · React · Three.js · Hugging Face (LoRA) · LangChain · ChromaDB · Streamlit",
-      img: "assets/proj-bim-rag.jpg",
+      tag: "Python · Groq AI · n8n · React · Three.js · Hugging Face",
+      title: "Clash-to-RFI Automation System",
+      stack: "Python · Groq AI · n8n · React · Three.js · LoRA (Hugging Face)",
+      img: "assets/proj-clash-rfi.jpg",
       bullets: [
-        "Clash-to-RFI Automation System: Converts a Navisworks clash report (XML) into discipline-routed RFIs automatically citing IS 456:2000 and NBC 2016, with n8n Gmail orchestration and a React + Three.js 3D clash dashboard.",
-        "Fine-tuned a LoRA model on BIM RFI documents and published it to Hugging Face Hub; reduced a 2–3 day manual RFI workflow to minutes (validated on 12 real clashes).",
-        "BIM AI Assistant (RAG): Retrieval-augmented assistant answering questions across 2,333 indexed pages of ISO 19650, LOD Specification, Revit, and Navisworks guides with private local-storage uploads of engineers' project PDFs."
+        "Converts a Navisworks clash report (XML) into discipline-routed RFIs automatically, with AI-generated RFI text referencing IS 456:2000 and NBC 2016.",
+        "n8n orchestrates the pipeline: webhook trigger, RFI generation, HTML email via Gmail, and response logging alongside a React + Three.js 3D clash viewer dashboard.",
+        "Fine-tuned a LoRA model on BIM RFI documents and published it to Hugging Face Hub; reduced a 2–3 day manual RFI workflow to minutes (validated on 12 real clashes)."
       ]
     },
-    "models-ops": {
-      tag: "Autodesk Revit Models & Workflow Automation Tools",
-      title: "12 Revit Models, Lead Generation Tool & Chrome Extension",
-      stack: "Autodesk Revit · Python · n8n · Seamless API · JavaScript · Chrome Extension API",
+    "iot-room": {
+      tag: "Python · ESP32 · MQTT · InfluxDB · LangChain",
+      title: "AI Digital Twin — Single-Room IoT Prototype",
+      stack: "Python · ESP32 · MQTT · InfluxDB · LangChain · Collaborator: Kajal Kumari (hardware/sensors)",
+      img: "assets/proj-digital-twin.jpg",
+      bullets: [
+        "ESP32-based sensing (temperature, humidity, air quality, vibration, occupancy) polled every 5 seconds and streamed over MQTT (hardware/sensor integration with collaborator Kajal Kumari).",
+        "InfluxDB time-series storage with rolling-window queries to reduce false positives from sensor noise and rule-based anomaly thresholds.",
+        "Live 3D twin synced to telemetry plus an LLM tool-calling query layer retrieving real sensor data instead of generating answers from memory.",
+        "Encrypted outbound tunnel enables remote demo access without port forwarding."
+      ]
+    },
+    "bim-rag": {
+      tag: "Python · LangChain · ChromaDB · Groq · Streamlit",
+      title: "BIM AI Assistant (RAG)",
+      stack: "Python · LangChain · ChromaDB · Groq · Streamlit · 2,333 Pages",
+      img: "assets/proj-bim-rag.jpg",
+      bullets: [
+        "Retrieval-augmented assistant answering engineering questions across ISO 19650, LOD Specification, Revit, and Navisworks guides (2,333 pages).",
+        "Supports private, local-storage uploads of engineers' own confidential project PDFs."
+      ]
+    },
+    "revit-copilot": {
+      tag: "Python · Revit API · Generative AI",
+      title: "AI Copilot for Autodesk Revit (v0.15)",
+      stack: "Python · Revit API · Generative AI · 30+ Features",
+      img: "assets/proj-revit-copilot.jpg",
+      bullets: [
+        "30+ feature Revit AI Copilot delivering model health scoring, clash detection with auto-fix, smart element renumbering, and auto-dimension/tag/join cleanup.",
+        "Generative MEP routing respecting code-based clearance zones; converts 2D floor plan images into 3D Revit models."
+      ]
+    },
+    "ifc-align": {
+      tag: "C# · Revit 2026 API · Open Source",
+      title: "IFCAlignmentManager",
+      stack: "C# · Autodesk Revit 2026 API · Shared Coordinates · Open Source",
+      img: "assets/proj-ifc-mep.jpg",
+      bullets: [
+        "Free, open-source Autodesk Revit 2026 add-in that aligns IFC consultant models to a host project's shared coordinate system in seconds.",
+        "Includes built-in one-click undo for zero-risk multi-discipline model federation."
+      ]
+    },
+    "revit-models": {
+      tag: "Autodesk Revit · Structural & Architectural Portfolio",
+      title: "Revit Portfolio (12 Self-Taught Models)",
+      stack: "Autodesk Revit · High-Rise · Hospitality · RCC & Rebar Detailing",
       img: "assets/proc-bim-studio.jpg",
       bullets: [
-        "Revit Portfolio (12 Self-Taught Models): 25-storey high-rise, 100-suite hotel, G+7 RCC building, G+3 residential house with full rebar detailing, and more.",
-        "Lead Generation Tool (Python, n8n, Seamless API): Automated industry/role/location lead extraction with Python deduplication and clean export.",
-        "Chrome Extension for Data Export: One-click export of web platform project and client records directly into Google Sheets."
+        "Complete self-taught portfolio of 12 Revit models spanning a 25-storey high-rise tower and a 100-suite hotel.",
+        "Includes G+7 RCC building and G+3 residential house with full structural rebar detailing."
+      ]
+    },
+    "ops-tools": {
+      tag: "Python · n8n · JavaScript · Chrome Extension API",
+      title: "Lead Generation Tool & Chrome Data Exporter",
+      stack: "Python · n8n · Seamless API · Chrome Extension API · Google Sheets",
+      img: "assets/bento-script.jpg",
+      bullets: [
+        "Lead Generation Tool (Python, n8n, Seamless API): Automated lead scraping by industry, role, and location with Python cleaning and deduplication.",
+        "Chrome Extension for Data Export: One-click JavaScript extension exporting web platform client and project records straight to Google Sheets."
       ]
     }
   };
