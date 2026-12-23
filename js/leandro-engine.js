@@ -69,20 +69,22 @@
       const isMobile = width <= 900;
       const padLeft = Math.max(20, Math.min(52, width * 0.034));
       const fontSize = isMobile
-        ? Math.max(40, Math.min(56, width * 0.135))
-        : Math.max(72, Math.min(118, width * 0.082));
+        ? Math.max(44, Math.min(64, width * 0.145))
+        : Math.max(88, Math.min(156, width * 0.102));
 
       octx.fillStyle = "#fff";
       octx.textBaseline = "top";
-      octx.font = `800 ${fontSize}px "Sora", "Inter", sans-serif`;
 
-      const lineH = fontSize * 0.96;
+      const lineH = fontSize * 0.90;
       const startY = isMobile
         ? Math.max(210, height - lineH * 2 - 22)
-        : Math.max(108, height * 0.18);
+        : Math.max(104, height * 0.17);
 
-      octx.fillText("DEVENDRA", padLeft, startY);
-      octx.fillText("GUPTA", padLeft, startY + lineH);
+      // Contrast Nohemi ExtraBold first name + Nohemi Light surname cleanly like specimen
+      octx.font = `800 ${fontSize}px "Nohemi", -apple-system, sans-serif`;
+      octx.fillText("Devendra", padLeft, startY);
+      octx.font = `300 ${fontSize}px "Nohemi", -apple-system, sans-serif`;
+      octx.fillText("Gupta", padLeft, startY + lineH);
 
       const imgData = octx.getImageData(0, 0, width, height).data;
       const step = isMobile ? 2.5 : 3;
@@ -93,7 +95,7 @@
           const ix = Math.round(x);
           const iy = Math.round(y);
           const alpha = imgData[(iy * width + ix) * 4 + 3];
-          if (alpha > 110) {
+          if (alpha > 105) {
             next.push({
               hx: x,
               hy: y,
@@ -152,7 +154,6 @@
         }
       }
 
-      // Batch all solid resting particles in 1 path draw call for silky 60fps
       if (staticPts.length) {
         ctx.fillStyle = "rgba(242, 244, 247, 0.96)";
         ctx.beginPath();
@@ -164,7 +165,6 @@
         ctx.fill();
       }
 
-      // Soft optical blur halo + bright Signal Mint scatter for active particles
       if (activePts.length) {
         ctx.fillStyle = "rgba(44, 245, 160, 0.20)";
         ctx.beginPath();
@@ -214,7 +214,10 @@
       renderDots();
     };
     if (document.fonts && typeof document.fonts.load === "function") {
-      document.fonts.load('800 80px "Sora"').then(boot, boot);
+      Promise.all([
+        document.fonts.load('800 80px "Nohemi"'),
+        document.fonts.load('300 80px "Nohemi"')
+      ]).then(boot, boot);
     } else {
       boot();
     }

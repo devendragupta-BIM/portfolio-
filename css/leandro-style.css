@@ -1,8 +1,18 @@
 /* ==========================================================================
-   DEVENDRA GUPTA PORTFOLIO — GRAPHITE, CHALK & SIGNAL MINT SYSTEM
+   DEVENDRA GUPTA PORTFOLIO — NOHEMI TYPOGRAPHY + GRAPHITE & SIGNAL MINT
    Graphite (#0A0B0E) | Surface (#13161B) | Chalk (#F2F4F7) | Mint (#2CF5A0)
-   Typography: Plus Jakarta Sans + Inter + IBM Plex Mono (Zero Serif / Zero Cartoon)
+   Typography: Nohemi (100–900) + IBM Plex Mono
    ========================================================================== */
+
+@font-face { font-family: "Nohemi"; src: url("https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Thin.ttf") format("truetype"); font-weight: 100; font-style: normal; font-display: swap; }
+@font-face { font-family: "Nohemi"; src: url("https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-ExtraLight.ttf") format("truetype"); font-weight: 200; font-style: normal; font-display: swap; }
+@font-face { font-family: "Nohemi"; src: url("https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Light.ttf") format("truetype"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Nohemi"; src: url("https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Nohemi"; src: url("https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Nohemi"; src: url("https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Nohemi"; src: url("https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Nohemi"; src: url("https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-ExtraBold.ttf") format("truetype"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Nohemi"; src: url("https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Black.ttf") format("truetype"); font-weight: 900; font-style: normal; font-display: swap; }
 
 :root {
   --bg: #0A0B0E;
@@ -14,8 +24,8 @@
   --acid: #2CF5A0;
   --grid: rgba(242, 244, 247, .03);
   --pad: clamp(20px, 3.4vw, 52px);
-  --d: "Sora", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --b: "Inter", system-ui, -apple-system, sans-serif;
+  --d: "Nohemi", -apple-system, BlinkMacSystemFont, sans-serif;
+  --b: "Nohemi", system-ui, -apple-system, sans-serif;
   --m: "IBM Plex Mono", ui-monospace, monospace;
   --ease: cubic-bezier(.16, 1, .3, 1);
   color-scheme: dark;
@@ -269,17 +279,17 @@ svg {
 
 .nav-brand {
   font-family: var(--d);
-  font-weight: 800;
-  font-size: 16px;
+  font-weight: 700;
+  font-size: 18px;
   line-height: 28px;
-  letter-spacing: .01em;
-  text-transform: uppercase;
+  letter-spacing: -.02em;
   white-space: nowrap;
   color: var(--bone);
 }
 
 .nav-brand em {
   font-style: normal;
+  font-weight: 200;
   color: var(--acid);
 }
 
@@ -572,9 +582,9 @@ svg {
 
 .hero-meta .lead {
   font-family: var(--d);
-  font-weight: 800;
-  font-size: clamp(20px, 1.7vw, 28px);
-  line-height: 1.12;
+  font-weight: 700;
+  font-size: clamp(22px, 1.8vw, 30px);
+  line-height: 1.08;
   letter-spacing: -.03em;
   margin: 0;
   color: var(--bone);
@@ -582,6 +592,7 @@ svg {
 
 .hero-meta .lead em {
   font-style: normal;
+  font-weight: 200;
   color: var(--acid);
   display: block;
 }
@@ -696,15 +707,20 @@ svg {
 
 .work-head h2 {
   font-family: var(--d);
-  font-weight: 800;
-  font-size: clamp(34px, 4.4vw, 68px);
-  line-height: .96;
-  letter-spacing: -.04em;
+  font-weight: 200;
+  font-size: clamp(38px, 4.8vw, 76px);
+  line-height: .94;
+  letter-spacing: -.035em;
   margin: 0;
+}
+
+.work-head h2 strong {
+  font-weight: 800;
 }
 
 .work-head h2 em {
   font-style: normal;
+  font-weight: 800;
   color: var(--acid);
 }
 
@@ -955,8 +971,8 @@ svg {
 }
 
 .stmt {
-  font: 600 clamp(25px, 2.8vw, 44px)/1.18 var(--d);
-  letter-spacing: -.034em;
+  font: 200 clamp(26px, 3vw, 48px)/1.16 var(--d);
+  letter-spacing: -.028em;
   margin: 0;
   color: #4D5360;
 }
@@ -970,6 +986,7 @@ svg {
 }
 
 .stmt .w.hl.on {
+  font-weight: 800;
   color: var(--acid);
 }
 
@@ -1205,13 +1222,17 @@ svg {
   gap: 6px;
   font-family: var(--d);
   font-weight: 700;
-  font-size: clamp(28px, 5vw, 78px);
-  line-height: 1.02;
-  letter-spacing: -.04em;
+  font-size: clamp(30px, 5.4vw, 84px);
+  line-height: .98;
+  letter-spacing: -.035em;
   color: var(--bone);
   max-width: 100%;
   flex-wrap: wrap;
   transition: color .35s var(--ease);
+}
+
+.plist a:nth-of-type(even) {
+  font-weight: 200;
 }
 
 .plist a sup {
@@ -1329,15 +1350,20 @@ svg {
 
 .manifesto h3 {
   font-family: var(--d);
-  font-weight: 700;
-  font-size: clamp(32px, 3.8vw, 56px);
+  font-weight: 200;
+  font-size: clamp(32px, 4vw, 60px);
   line-height: 1.04;
-  letter-spacing: -.038em;
+  letter-spacing: -.03em;
   margin: 0;
+}
+
+.manifesto h3 strong {
+  font-weight: 800;
 }
 
 .manifesto h3 em {
   font-style: normal;
+  font-weight: 800;
   color: var(--acid);
 }
 
@@ -1531,18 +1557,17 @@ svg {
 
 .track2 span {
   font-family: var(--d);
-  font-weight: 700;
-  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 200;
+  font-size: clamp(38px, 5.2vw, 76px);
   line-height: 1;
-  letter-spacing: -.03em;
+  letter-spacing: -.025em;
   white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(242, 244, 247, .26);
+  color: var(--smoke);
 }
 
-.track2 span:nth-child(4n+1) {
+.track2 span:nth-child(odd) {
+  font-weight: 800;
   color: var(--bone);
-  -webkit-text-stroke: 0;
 }
 
 .brands-pause {
@@ -1564,15 +1589,20 @@ svg {
 
 .contact h2 {
   font-family: var(--d);
-  font-weight: 800;
-  font-size: clamp(44px, 8.6vw, 138px);
-  line-height: .94;
-  letter-spacing: -.045em;
+  font-weight: 200;
+  font-size: clamp(46px, 9vw, 148px);
+  line-height: .92;
+  letter-spacing: -.035em;
   margin: 0 0 clamp(34px, 4.2vw, 60px);
+}
+
+.contact h2 strong {
+  font-weight: 800;
 }
 
 .contact h2 em {
   font-style: normal;
+  font-weight: 800;
   color: var(--acid);
   display: block;
 }
