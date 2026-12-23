@@ -50,6 +50,8 @@
     let width = 0;
     let height = 0;
     let particles = [];
+    let heroVisible = true;
+    let dotsRaf = null;
     const pointer = { x: -9999, y: -9999, active: false };
 
     function sampleText() {
@@ -111,7 +113,14 @@
       particles = next;
     }
 
+    function scheduleDots() {
+      if (!reduced && heroVisible && !dotsRaf) {
+        dotsRaf = requestAnimationFrame(renderDots);
+      }
+    }
+
     function renderDots() {
+      dotsRaf = null;
       ctx.clearRect(0, 0, width, height);
       const radius = 148;
       const rSq = radius * radius;
@@ -135,8 +144,10 @@
           }
         }
 
-        const disp = Math.hypot(p.x - p.hx, p.y - p.hy);
-        if (disp > 1.0) mix = Math.max(mix, Math.min(1, disp / 24));
+        const ox = p.x - p.hx;
+        const oy = p.y - p.hy;
+        const dispSq = ox * ox + oy * oy;
+        if (dispSq > 1.0) mix = Math.max(mix, Math.min(1, Math.sqrt(dispSq) / 24));
 
         if (!reduced) {
           p.vx += (p.hx - p.x) * 0.105;
@@ -187,7 +198,20 @@
         ctx.fill();
       }
 
-      if (!reduced) requestAnimationFrame(renderDots);
+      scheduleDots();
+    }
+
+    if ("IntersectionObserver" in window && !reduced) {
+      const heroObs = new IntersectionObserver((entries) => {
+        heroVisible = entries[0] ? entries[0].isIntersecting : true;
+        if (heroVisible) {
+          scheduleDots();
+        } else if (dotsRaf) {
+          cancelAnimationFrame(dotsRaf);
+          dotsRaf = null;
+        }
+      }, { threshold: 0.01 });
+      heroObs.observe(hero);
     }
 
     if (finePointer && !reduced) {
@@ -262,8 +286,13 @@
       updateCursorState(e.target);
     });
 
+    let scrollHitRaf = null;
     window.addEventListener("scroll", () => {
-      if (tx >= 0 && ty >= 0) updateCursorState(document.elementFromPoint(tx, ty));
+      if (tx < 0 || ty < 0 || scrollHitRaf) return;
+      scrollHitRaf = requestAnimationFrame(() => {
+        scrollHitRaf = null;
+        updateCursorState(document.elementFromPoint(tx, ty));
+      });
     }, { passive: true });
 
     document.addEventListener("mouseleave", () => cur.classList.remove("is-vis"));
@@ -286,8 +315,10 @@
 
   function closeMobileDrawer() {
     if (!mobDrawer) return;
+    const wasOpen = mobDrawer.classList.contains("is-open") || !mobDrawer.hasAttribute("hidden");
     mobDrawer.classList.remove("is-open");
     if (mobOpen) mobOpen.setAttribute("aria-expanded", "false");
+    if (wasOpen && lenis && (!pmodal || !pmodal.open)) lenis.start();
     setTimeout(() => {
       if (!mobDrawer.classList.contains("is-open")) mobDrawer.setAttribute("hidden", "");
     }, 520);
@@ -298,9 +329,20 @@
       mobDrawer.removeAttribute("hidden");
       requestAnimationFrame(() => mobDrawer.classList.add("is-open"));
       mobOpen.setAttribute("aria-expanded", "true");
+      if (lenis) lenis.stop();
     });
   }
   if (mobClose) mobClose.addEventListener("click", closeMobileDrawer);
+
+  const desktopMq = window.matchMedia("(min-width: 901px)");
+  const onDesktopChange = (e) => {
+    if (e.matches) closeMobileDrawer();
+  };
+  if (typeof desktopMq.addEventListener === "function") {
+    desktopMq.addEventListener("change", onDesktopChange);
+  } else if (typeof desktopMq.addListener === "function") {
+    desktopMq.addListener(onDesktopChange);
+  }
 
   // ------------------------------------------------------------------------
   // 5. SECTION 02 ARCHITECTURAL BIM PARALLAX STORY (#about)
@@ -356,76 +398,161 @@
       });
     }
 
+    let frameH = frame ? frame.clientHeight : 540;
+    window.addEventListener("resize", () => {
+      if (frame) frameH = frame.clientHeight;
+    }, { passive: true });
+
+    let lastLit = -1;
+    let lastPhase = -1;
+    let lastInPhaseOrAfter = null;
+    let lastZoom = null;
+    let lastMode = "";
+    let lastLayer = "";
+    let lastShowStats = null;
+
     function applyStoryProgress(p) {
       // 1. Word-by-word illumination (0.00 -> 0.28)
       const wordProg = Math.min(1, p / 0.28);
       const litCount = Math.floor(wordProg * words.length);
-      words.forEach((w, idx) => w.classList.toggle("on", idx <= litCount));
+      if (litCount !== lastLit) {
+        lastLit = litCount;
+        words.forEach((w, idx) => w.classList.toggle("on", idx <= litCount));
+      }
 
-      // 2. Crisp scan rule (0.24 -> 0.50)
+      // 2. Crisp scan rule (0.24 -> 0.50) — compositor-only transform
       const scanT = Math.max(0, Math.min(1, (p - 0.26) / 0.22));
       const inScan = p >= 0.24 && p <= 0.50;
       if (scanBeam) {
         scanBeam.style.opacity = inScan ? "1" : "0";
-        scanBeam.style.top = (scanT * 100).toFixed(1) + "%";
+        if (inScan) {
+          scanBeam.style.transform = `translate3d(0, ${(scanT * frameH).toFixed(1)}px, 0)`;
+        }
       }
 
       // 3. Architectural Phases (0.46 -> 0.82)
       const inPhase = p >= 0.46 && p < 0.82;
-      if (stmt) stmt.style.opacity = inPhase || p >= 0.82 ? "0" : "1";
+      const inPhaseOrAfter = inPhase || p >= 0.82;
+      if (inPhaseOrAfter !== lastInPhaseOrAfter) {
+        lastInPhaseOrAfter = inPhaseOrAfter;
+        if (stmt) stmt.style.opacity = inPhaseOrAfter ? "0" : "1";
+      }
+
       if (phaseBox) {
-        phaseBox.classList.toggle("is-vis", inPhase);
-        if (inPhase) {
-          const phIdx = Math.min(2, Math.floor(((p - 0.46) / 0.36) * 3));
-          const ph = PHASES[phIdx];
-          if (phaseTitle && phaseTitle.textContent !== ph.title) {
-            phaseTitle.textContent = ph.title;
-            phaseDesc.textContent = ph.desc;
-            phaseFoot.textContent = ph.foot;
+        const phIdx = inPhase ? Math.min(2, Math.floor(((p - 0.46) / 0.36) * 3)) : -1;
+        if (phIdx !== lastPhase) {
+          lastPhase = phIdx;
+          phaseBox.classList.toggle("is-vis", inPhase);
+          if (inPhase) {
+            const ph = PHASES[phIdx];
+            if (phaseTitle && phaseTitle.textContent !== ph.title) {
+              phaseTitle.textContent = ph.title;
+              phaseDesc.textContent = ph.desc;
+              phaseFoot.textContent = ph.foot;
+            }
           }
         }
       }
 
       if (renderImg) {
         const zoom = p < 0.46 ? 1 : (p < 0.82 ? 1.07 : 1.02);
-        renderImg.style.transform = `scale(${zoom})`;
+        if (zoom !== lastZoom) {
+          lastZoom = zoom;
+          renderImg.style.transform = `scale(${zoom})`;
+        }
       }
 
       if (hudMode) {
-        if (p < 0.48) hudMode.textContent = `SECTION ${String(Math.round(scanT * 100)).padStart(3, "0")}% · BIM MODEL`;
-        else if (p < 0.80) hudMode.textContent = "CLASH CHECK · SOLID BOOLEAN";
-        else hudMode.textContent = "PRODUCTION METRICS LOCKED";
+        const nextMode = p < 0.48
+          ? `SECTION ${String(Math.round(scanT * 100)).padStart(3, "0")}% · BIM MODEL`
+          : (p < 0.80 ? "CLASH CHECK · SOLID BOOLEAN" : "PRODUCTION METRICS LOCKED");
+        if (nextMode !== lastMode) {
+          lastMode = nextMode;
+          hudMode.textContent = nextMode;
+        }
       }
       if (hudLayer) {
-        hudLayer.textContent = inPhase ? "PLENUM AUDIT" : "COORDINATE LOCK";
+        const nextLayer = inPhase ? "PLENUM AUDIT" : "COORDINATE LOCK";
+        if (nextLayer !== lastLayer) {
+          lastLayer = nextLayer;
+          hudLayer.textContent = nextLayer;
+        }
       }
 
       // 4. Stats Finale (0.82 -> 1.00)
       const showStats = p >= 0.82;
-      if (relumaStage) relumaStage.classList.toggle("is-centered", showStats);
-      if (aboutLeft) aboutLeft.style.opacity = showStats ? "0" : "1";
+      if (showStats !== lastShowStats) {
+        lastShowStats = showStats;
+        if (relumaStage) relumaStage.classList.toggle("is-centered", showStats);
+        if (aboutLeft) aboutLeft.style.opacity = showStats ? "0" : "1";
+      }
       stats.forEach((st, i) => {
-        st.classList.toggle("is-vis", p >= 0.82 + i * 0.03);
+        const vis = p >= 0.82 + i * 0.03;
+        if (st.classList.contains("is-vis") !== vis) st.classList.toggle("is-vis", vis);
       });
     }
 
-    if (gsap && ScrollTrigger && window.innerWidth > 900 && !reduced) {
+    const setStaticAboutState = () => {
+      words.forEach((w) => w.classList.add("on"));
+      stats.forEach((s) => s.classList.add("is-vis"));
+      if (stmt) stmt.style.opacity = "";
+      if (aboutLeft) aboutLeft.style.opacity = "";
+      if (phaseBox) phaseBox.classList.remove("is-vis");
+      if (relumaStage) relumaStage.classList.remove("is-centered");
+      if (renderImg) renderImg.style.transform = "";
+      if (scanBeam) {
+        scanBeam.style.opacity = "0";
+        scanBeam.style.transform = "";
+      }
+      lastLit = -1;
+      lastPhase = -1;
+      lastInPhaseOrAfter = null;
+      lastZoom = null;
+      lastMode = "";
+      lastLayer = "";
+      lastShowStats = null;
+    };
+
+    if (gsap && ScrollTrigger && !reduced && typeof gsap.matchMedia === "function") {
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 901px)", () => {
+        words.forEach((w) => w.classList.remove("on"));
+        stats.forEach((s) => s.classList.remove("is-vis"));
+        if (frame) frameH = frame.clientHeight;
+        const st = ScrollTrigger.create({
+          trigger: "#about",
+          pin: "#about-stage",
+          start: "top top",
+          end: "+=240%",
+          scrub: true,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => applyStoryProgress(self.progress)
+        });
+        return () => {
+          st.kill();
+          setStaticAboutState();
+        };
+      });
+      mm.add("(max-width: 900px)", () => {
+        setStaticAboutState();
+      });
+    } else if (gsap && ScrollTrigger && window.innerWidth > 900 && !reduced) {
       ScrollTrigger.create({
         trigger: "#about",
         pin: "#about-stage",
         start: "top top",
-        end: "+=340%",
-        scrub: 0.45,
+        end: "+=240%",
+        scrub: true,
+        invalidateOnRefresh: true,
         onUpdate: (self) => applyStoryProgress(self.progress)
       });
     } else {
-      words.forEach((w) => w.classList.add("on"));
-      stats.forEach((s) => s.classList.add("is-vis"));
+      setStaticAboutState();
     }
   }
 
   // ------------------------------------------------------------------------
-  // 6. LENIS + GSAP + HORIZONTAL WORK TRACK
+  // 6. LENIS (1.3.32) + GSAP + SELECTED WORK GRID TRACKER
   // ------------------------------------------------------------------------
   let lenis = null;
 
@@ -439,31 +566,48 @@
 
     if (typeof window.Lenis !== "undefined" && !reduced) {
       lenis = new window.Lenis({
-        duration: 1.15,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true
+        lerp: 0.09,
+        smoothWheel: true,
+        wheelMultiplier: 1,
+        touchMultiplier: 1.2,
+        smoothKeyboard: true,
+        allowNestedScroll: true,
+        respectReducedMotion: true,
+        autoRaf: !hasGSAP
       });
       if (hasGSAP) {
         lenis.on("scroll", ScrollTrigger.update);
         gsap.ticker.add((time) => { lenis.raf(time * 1000); });
         gsap.ticker.lagSmoothing(0);
-      } else {
-        (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })();
       }
     }
 
-    // Navbar scroll hide/show
-    let lastScroll = window.scrollY;
-    function onScrollCheck() {
-      const y = window.scrollY;
+    // Navbar scroll hide/show (accumulates across small Lenis lerp steps)
+    let anchorScroll = window.scrollY;
+    let prevScroll = window.scrollY;
+    function onScrollCheck(yPos) {
+      const y = typeof yPos === "number" ? yPos : window.scrollY;
+      if (y < prevScroll && y > anchorScroll) anchorScroll = prevScroll;
+      else if (y > prevScroll && y < anchorScroll) anchorScroll = prevScroll;
       if (navbar) {
-        if (y > 90 && y - lastScroll > 4) navbar.classList.add("nb-hide");
-        else if (y < 90 || lastScroll - y > 4) navbar.classList.remove("nb-hide");
+        if (y <= 90) {
+          navbar.classList.remove("nb-hide");
+          anchorScroll = y;
+        } else if (y - anchorScroll > 4) {
+          navbar.classList.add("nb-hide");
+          anchorScroll = y;
+        } else if (anchorScroll - y > 4) {
+          navbar.classList.remove("nb-hide");
+          anchorScroll = y;
+        }
       }
-      lastScroll = y;
+      prevScroll = y;
     }
-    window.addEventListener("scroll", onScrollCheck, { passive: true });
-    if (lenis) lenis.on("scroll", onScrollCheck);
+    if (lenis) {
+      lenis.on("scroll", (l) => onScrollCheck(l.scroll));
+    } else {
+      window.addEventListener("scroll", () => onScrollCheck(window.scrollY), { passive: true });
+    }
 
     // Smooth anchor links
     document.querySelectorAll('a[href^="#"]').forEach((link) => {
@@ -492,32 +636,34 @@
       });
     }
 
-    // Pinned Horizontal Track for Selected Work (#work)
-    const pinEl = document.getElementById("work-pin");
+    // Selected Work (#work) grid active-card indicator (#wk-idx)
     const trackEl = document.getElementById("work-track");
     const wkIdxEl = document.getElementById("wk-idx");
 
-    if (hasGSAP && pinEl && trackEl && window.innerWidth > 900 && !reduced) {
+    if (trackEl && wkIdxEl) {
       const cards = Array.from(trackEl.querySelectorAll(".card"));
-      const getDist = () => Math.max(0, trackEl.scrollWidth - window.innerWidth);
-
-      gsap.to(trackEl, {
-        x: () => -getDist(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#work",
-          start: "top top",
-          end: () => "+=" + Math.max(900, getDist()),
-          pin: true,
-          scrub: 0.75,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            if (!wkIdxEl || cards.length === 0) return;
-            const idx = Math.min(cards.length, Math.max(1, Math.round(self.progress * (cards.length - 1)) + 1));
-            wkIdxEl.textContent = String(idx).padStart(2, "0");
-          }
-        }
+      cards.forEach((card, i) => {
+        const label = String(i + 1).padStart(2, "0");
+        card.addEventListener("pointerenter", () => { wkIdxEl.textContent = label; });
+        card.addEventListener("focusin", () => { wkIdxEl.textContent = label; });
       });
+
+      if ("IntersectionObserver" in window && cards.length) {
+        const visibleSet = new Set();
+        const cardObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            const idx = cards.indexOf(entry.target);
+            if (idx === -1) return;
+            if (entry.isIntersecting) visibleSet.add(idx);
+            else visibleSet.delete(idx);
+          });
+          if (visibleSet.size > 0) {
+            const minIdx = Math.min(...visibleSet);
+            wkIdxEl.textContent = String(minIdx + 1).padStart(2, "0");
+          }
+        }, { threshold: 0.35 });
+        cards.forEach((c) => cardObs.observe(c));
+      }
     }
 
     initAboutStory(gsap, ScrollTrigger);
@@ -525,6 +671,7 @@
     if (hasGSAP && !reduced) {
       ScrollTrigger.batch(".rv", {
         start: "top 92%",
+        once: true,
         onEnter: (batch) => gsap.fromTo(batch, { y: 18 }, { y: 0, duration: 0.75, ease: "expo.out", stagger: 0.06, overwrite: "auto" })
       });
       window.addEventListener("load", () => { ScrollTrigger.refresh(); });
@@ -822,6 +969,7 @@
     document.getElementById("pm-bullets").innerHTML = p.bullets.map((b) => `<li>${b}</li>`).join("");
 
     if (typeof pmodal.showModal === "function" && !pmodal.open) {
+      if (lenis) lenis.stop();
       pmodal.showModal();
     }
   }
@@ -835,6 +983,12 @@
 
   if (pmClose && pmodal) {
     pmClose.addEventListener("click", () => { if (pmodal.open) pmodal.close(); });
+  }
+
+  if (pmodal) {
+    pmodal.addEventListener("close", () => {
+      if (lenis && (!mobDrawer || !mobDrawer.classList.contains("is-open"))) lenis.start();
+    });
   }
 
   if (pmodal && !("closedBy" in HTMLDialogElement.prototype)) {

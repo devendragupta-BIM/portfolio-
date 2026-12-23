@@ -3,6 +3,9 @@ __pycache__/
 *.py
 *.pyc
 
+# Node dependencies (browser bundles copied into js/ and css/)
+node_modules/
+
 # Old template downloads & scratch HTML backups
 folira_lite.html
 omsharma_full.html
