@@ -1,6 +1,6 @@
 /* ==========================================================================
-   DEVENDRA GUPTA PORTFOLIO — LEANDRO PUCA EDITION ENGINE
-   Dot-Matrix Physics Hero + Three.js Depth Reluma Story + GSAP Horizontal Pin
+   DEVENDRA GUPTA PORTFOLIO — EXECUTIVE MOTION & INTERACTION ENGINE
+   Smooth Hero Entrance + Ambient Spotlight + Photorealistic BIM Parallax Story
    ========================================================================== */
 
 (function () {
@@ -10,28 +10,28 @@
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   // ------------------------------------------------------------------------
-  // 1. ACID LIME PRELOADER
+  // 1. PRELOADER
   // ------------------------------------------------------------------------
   const preloader = document.getElementById("preloader");
   const preNum = document.getElementById("pre-num");
 
   function runPreloader() {
-    const seen = sessionStorage.getItem("dg_lp_seen");
+    const seen = sessionStorage.getItem("dg_exec_seen");
     if (reduced || seen || !preloader) {
       if (preloader) preloader.style.display = "none";
       return;
     }
     let pct = 0;
     const tick = () => {
-      pct = Math.min(100, pct + Math.floor(Math.random() * 14) + 9);
+      pct = Math.min(100, pct + Math.floor(Math.random() * 16) + 10);
       if (preNum) preNum.textContent = String(pct).padStart(2, "0");
       if (pct < 100) {
-        setTimeout(tick, 34);
+        setTimeout(tick, 32);
       } else {
-        sessionStorage.setItem("dg_lp_seen", "1");
+        sessionStorage.setItem("dg_exec_seen", "1");
         setTimeout(() => {
           preloader.classList.add("is-done");
-          setTimeout(() => { preloader.style.display = "none"; }, 900);
+          setTimeout(() => { preloader.style.display = "none"; }, 880);
         }, 120);
       }
     };
@@ -39,7 +39,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 2. INTERACTIVE DOT-MATRIX HERO TYPOGRAPHY (#dots)
+  // 2. SILKY PARTICLE DISPERSION HERO CANVAS (#dots)
   // ------------------------------------------------------------------------
   function initDotMatrix() {
     const canvas = document.getElementById("dots");
@@ -67,39 +67,41 @@
       const octx = off.getContext("2d");
 
       const isMobile = width <= 900;
-      const padLeft = Math.max(20, Math.min(48, width * 0.032));
+      const padLeft = Math.max(20, Math.min(52, width * 0.034));
       const fontSize = isMobile
-        ? Math.max(58, Math.min(80, width * 0.19))
-        : Math.max(108, Math.min(216, width * 0.135));
+        ? Math.max(40, Math.min(56, width * 0.135))
+        : Math.max(72, Math.min(118, width * 0.082));
 
       octx.fillStyle = "#fff";
       octx.textBaseline = "top";
-      octx.font = `800 ${fontSize}px "Barlow Condensed", Impact, sans-serif`;
+      octx.font = `800 ${fontSize}px "Sora", "Inter", sans-serif`;
 
-      const lineH = fontSize * 0.86;
+      const lineH = fontSize * 0.96;
       const startY = isMobile
-        ? Math.max(240, height - lineH * 2 - 22)
-        : Math.max(86, height * 0.14);
+        ? Math.max(210, height - lineH * 2 - 22)
+        : Math.max(108, height * 0.18);
 
       octx.fillText("DEVENDRA", padLeft, startY);
       octx.fillText("GUPTA", padLeft, startY + lineH);
 
       const imgData = octx.getImageData(0, 0, width, height).data;
-      const step = isMobile ? 5 : Math.max(5, Math.min(7, Math.round(width / 230)));
+      const step = isMobile ? 2.5 : 3;
       const next = [];
 
       for (let y = 0; y < height; y += step) {
         for (let x = 0; x < width; x += step) {
-          const alpha = imgData[(y * width + x) * 4 + 3];
+          const ix = Math.round(x);
+          const iy = Math.round(y);
+          const alpha = imgData[(iy * width + ix) * 4 + 3];
           if (alpha > 110) {
             next.push({
               hx: x,
               hy: y,
-              x: reduced ? x : x + (Math.random() - 0.5) * 18,
-              y: reduced ? y : y + (Math.random() - 0.5) * 18,
+              x: reduced ? x : x + (Math.random() - 0.5) * 10,
+              y: reduced ? y : y + (Math.random() - 0.5) * 10,
               vx: 0,
               vy: 0,
-              r: Math.max(1.25, step * 0.31)
+              r: isMobile ? 1.25 : 1.55
             });
           }
         }
@@ -109,12 +111,14 @@
 
     function renderDots() {
       ctx.clearRect(0, 0, width, height);
-      const radius = 128;
+      const radius = 148;
       const rSq = radius * radius;
+      const staticPts = [];
+      const activePts = [];
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-        let acidMix = 0;
+        let mix = 0;
 
         if (!reduced && pointer.active) {
           const dx = p.x - pointer.x;
@@ -122,33 +126,64 @@
           const dSq = dx * dx + dy * dy;
           if (dSq < rSq && dSq > 0.01) {
             const dist = Math.sqrt(dSq);
-            const force = ((radius - dist) / radius) * 5.8;
+            const force = ((radius - dist) / radius) * 5.6;
             p.vx += (dx / dist) * force;
             p.vy += (dy / dist) * force;
-            acidMix = Math.min(1, (radius - dist) / radius);
+            mix = Math.min(1, (radius - dist) / radius);
           }
         }
 
         const disp = Math.hypot(p.x - p.hx, p.y - p.hy);
-        if (disp > 2) acidMix = Math.max(acidMix, Math.min(1, disp / 32));
+        if (disp > 1.0) mix = Math.max(mix, Math.min(1, disp / 24));
 
         if (!reduced) {
-          p.vx += (p.hx - p.x) * 0.095;
-          p.vy += (p.hy - p.y) * 0.095;
-          p.vx *= 0.80;
-          p.vy *= 0.80;
+          p.vx += (p.hx - p.x) * 0.105;
+          p.vy += (p.hy - p.y) * 0.105;
+          p.vx *= 0.81;
+          p.vy *= 0.81;
           p.x += p.vx;
           p.y += p.vy;
         }
 
-        if (acidMix > 0.25) {
-          ctx.fillStyle = `rgba(44, 245, 160, ${0.74 + acidMix * 0.26})`;
+        if (mix > 0.12) {
+          activePts.push({ x: p.x, y: p.y, r: p.r, mix });
         } else {
-          ctx.fillStyle = "rgba(240, 238, 233, 0.94)";
+          staticPts.push(p);
         }
+      }
 
+      // Batch all solid resting particles in 1 path draw call for silky 60fps
+      if (staticPts.length) {
+        ctx.fillStyle = "rgba(242, 244, 247, 0.96)";
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * (1 + acidMix * 0.35), 0, Math.PI * 2);
+        for (let i = 0; i < staticPts.length; i++) {
+          const p = staticPts[i];
+          ctx.moveTo(p.x + p.r, p.y);
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        }
+        ctx.fill();
+      }
+
+      // Soft optical blur halo + bright Signal Mint scatter for active particles
+      if (activePts.length) {
+        ctx.fillStyle = "rgba(44, 245, 160, 0.20)";
+        ctx.beginPath();
+        for (let i = 0; i < activePts.length; i++) {
+          const a = activePts[i];
+          const hr = a.r * (2.6 + a.mix * 1.8);
+          ctx.moveTo(a.x + hr, a.y);
+          ctx.arc(a.x, a.y, hr, 0, Math.PI * 2);
+        }
+        ctx.fill();
+
+        ctx.fillStyle = "rgba(44, 245, 160, 0.95)";
+        ctx.beginPath();
+        for (let i = 0; i < activePts.length; i++) {
+          const a = activePts[i];
+          const sr = a.r * (1 + a.mix * 0.25);
+          ctx.moveTo(a.x + sr, a.y);
+          ctx.arc(a.x, a.y, sr, 0, Math.PI * 2);
+        }
         ctx.fill();
       }
 
@@ -178,10 +213,23 @@
       sampleText();
       renderDots();
     };
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(boot);
+    if (document.fonts && typeof document.fonts.load === "function") {
+      document.fonts.load('800 80px "Sora"').then(boot, boot);
     } else {
       boot();
+    }
+  }
+
+  function initHeroEffects(gsap) {
+    initDotMatrix();
+    if (gsap && !reduced) {
+      gsap.from(".hero-actions, .hero-meta > *", {
+        y: 16,
+        duration: 0.75,
+        ease: "expo.out",
+        stagger: 0.05,
+        clearProps: "transform"
+      });
     }
   }
 
@@ -239,7 +287,7 @@
     if (mobOpen) mobOpen.setAttribute("aria-expanded", "false");
     setTimeout(() => {
       if (!mobDrawer.classList.contains("is-open")) mobDrawer.setAttribute("hidden", "");
-    }, 550);
+    }, 520);
   }
 
   if (mobOpen && mobDrawer) {
@@ -252,14 +300,14 @@
   if (mobClose) mobClose.addEventListener("click", closeMobileDrawer);
 
   // ------------------------------------------------------------------------
-  // 5. SECTION 02 THREE.JS 3D DEPTH PORTRAIT STORY
+  // 5. SECTION 02 ARCHITECTURAL BIM PARALLAX STORY (#about)
   // ------------------------------------------------------------------------
-  function initAboutReluma(gsap, ScrollTrigger) {
-    const canvas = document.getElementById("reluma-canvas");
+  function initAboutStory(gsap, ScrollTrigger) {
     const stage = document.getElementById("about-stage");
+    const relumaStage = document.getElementById("reluma-stage");
+    const frame = document.getElementById("reluma-frame");
+    const renderImg = document.getElementById("bim-render");
     const scanBeam = document.getElementById("scan-beam");
-    const hudTop = document.getElementById("hud-top");
-    const hudBot = document.getElementById("hud-bot");
     const hudMode = document.getElementById("hud-mode");
     const hudLayer = document.getElementById("hud-layer");
     const hudLight = document.getElementById("hud-light");
@@ -274,177 +322,44 @@
 
     const PHASES = [
       {
-        title: "01 / STRUCTURAL",
+        title: "01 · Structural Framing",
         desc: "Parse host project shared coordinates, grid references, and element bounding boxes natively via C# and Python Revit API hooks.",
         foot: "REVIT API · SHARED COORDINATES · AABB"
       },
       {
-        title: "02 / MEP ROUTING",
+        title: "02 · MEP Plenum Routing",
         desc: "Run automated conduit bend & clearance validation, solid Boolean clash detection, PairKey tracking, and direct spool sheet extraction.",
         foot: "CONDUIT QA · SOLID BOOLEAN · SPOOLS"
       },
       {
-        title: "03 / AI & TWIN OPS",
+        title: "03 · AI Resolution & Twin",
         desc: "Connect Groq LLaMA-3 resolution (<1s), ~15s Vision-to-.rfa synthesis, ChromaDB RAG, and 1,000+ worker GPU-instanced Digital Twins.",
         foot: "GROQ VISION · THREE.JS 1,000+ · N8N"
       }
     ];
 
-    // Setup Procedural 3D BIM Building + MEP + AABB Clash Scene (NO Face Photo)
-    let threeReady = false;
-    let renderer, scene, camera, rootGroup;
-    let structGroup, mepGroup, clashGroup;
-    let clashBoxMat, mepMat;
-    let pointerTiltX = 0, pointerTiltY = 0;
-
-    if (canvas && typeof window.THREE !== "undefined") {
-      try {
-        const THREE = window.THREE;
-        renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
-        scene = new THREE.Scene();
-        camera = new THREE.PerspectiveCamera(34, 1, 0.1, 30);
-        camera.position.set(0, 1.35, 6.2);
-        camera.lookAt(0, 0, 0);
-
-        rootGroup = new THREE.Group();
-        scene.add(rootGroup);
-
-        // Isometric base orientation
-        rootGroup.rotation.x = 0.28;
-        rootGroup.rotation.y = -0.62;
-
-        // Lighting
-        scene.add(new THREE.AmbientLight(0xd8e6f2, 0.55));
-        const keyLight = new THREE.DirectionalLight(0x2cf5a0, 1.25);
-        keyLight.position.set(4, 6, 4);
-        scene.add(keyLight);
-        const rimLight = new THREE.DirectionalLight(0xf0eee9, 0.9);
-        rimLight.position.set(-4, 2, -3);
-        scene.add(rimLight);
-
-        // LAYER 1: Structural Frame (4 floor slabs + perimeter columns + CAD grid base)
-        structGroup = new THREE.Group();
-        const slabGeo = new THREE.BoxGeometry(2.5, 0.08, 2.0);
-        const slabSolidMat = new THREE.MeshStandardMaterial({
-          color: 0x181d25,
-          metalness: 0.4,
-          roughness: 0.65,
-          transparent: true,
-          opacity: 0.88
-        });
-        const slabEdgeMat = new THREE.LineBasicMaterial({ color: 0x5c687a, transparent: true, opacity: 0.72 });
-
-        const levels = [-1.05, -0.35, 0.35, 1.05];
-        levels.forEach((y) => {
-          const m = new THREE.Mesh(slabGeo, slabSolidMat);
-          m.position.y = y;
-          structGroup.add(m);
-          const edges = new THREE.LineSegments(new THREE.EdgesGeometry(slabGeo), slabEdgeMat);
-          edges.position.y = y;
-          structGroup.add(edges);
-        });
-
-        const colGeo = new THREE.BoxGeometry(0.11, 2.2, 0.11);
-        const colEdgeMat = new THREE.LineBasicMaterial({ color: 0x8e95a2, transparent: true, opacity: 0.8 });
-        [
-          [-1.12, -0.86], [0, -0.86], [1.12, -0.86],
-          [-1.12, 0.86], [0, 0.86], [1.12, 0.86]
-        ].forEach(([cx, cz]) => {
-          const col = new THREE.LineSegments(new THREE.EdgesGeometry(colGeo), colEdgeMat);
-          col.position.set(cx, 0, cz);
-          structGroup.add(col);
-        });
-
-        const gridHelper = new THREE.GridHelper(3.8, 12, 0x2cf5a0, 0x232933);
-        gridHelper.position.y = -1.25;
-        gridHelper.material.transparent = true;
-        gridHelper.material.opacity = 0.45;
-        structGroup.add(gridHelper);
-        rootGroup.add(structGroup);
-
-        // LAYER 2: MEP Conduit & Piping Network
-        mepGroup = new THREE.Group();
-        mepMat = new THREE.MeshStandardMaterial({
-          color: 0x2cf5a0,
-          emissive: 0x0b4b32,
-          emissiveIntensity: 0.7,
-          metalness: 0.5,
-          roughness: 0.35
-        });
-        const pipeH1 = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 2.4, 14), mepMat);
-        pipeH1.rotation.z = Math.PI / 2;
-        pipeH1.position.set(0, 0.56, 0.28);
-        const pipeH2 = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 1.85, 14), mepMat);
-        pipeH2.rotation.x = Math.PI / 2;
-        pipeH2.position.set(0.35, -0.14, 0);
-        const riser = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 2.15, 14), mepMat);
-        riser.position.set(-0.55, 0, -0.25);
-        const duct = new THREE.Mesh(
-          new THREE.BoxGeometry(2.15, 0.14, 0.24),
-          new THREE.MeshBasicMaterial({ color: 0x2cf5a0, wireframe: true, transparent: true, opacity: 0.68 })
-        );
-        duct.position.set(0.05, 0.12, -0.25);
-        mepGroup.add(pipeH1, pipeH2, riser, duct);
-        rootGroup.add(mepGroup);
-
-        // LAYER 3: AABB Spatial Clash Detection Volume
-        clashGroup = new THREE.Group();
-        const clashGeo = new THREE.BoxGeometry(0.68, 0.56, 0.68);
-        clashBoxMat = new THREE.LineBasicMaterial({ color: 0x2cf5a0, transparent: true, opacity: 0.95 });
-        const clashWire = new THREE.LineSegments(new THREE.EdgesGeometry(clashGeo), clashBoxMat);
-        const clashCore = new THREE.Mesh(
-          new THREE.OctahedronGeometry(0.16, 0),
-          new THREE.MeshBasicMaterial({ color: 0x2cf5a0, wireframe: true })
-        );
-        clashGroup.position.set(0.0, 0.56, 0.28);
-        clashGroup.add(clashWire, clashCore);
-        rootGroup.add(clashGroup);
-
-        threeReady = true;
-
-        function resizeThree() {
-          const box = canvas.parentElement.getBoundingClientRect();
-          const w = Math.max(240, Math.round(box.width));
-          const h = Math.max(240, Math.round(box.height));
-          renderer.setSize(w, h, false);
-          camera.aspect = w / h;
-          camera.updateProjectionMatrix();
-          renderer.render(scene, camera);
+    if (stage && frame && finePointer && !reduced) {
+      stage.addEventListener("pointermove", (e) => {
+        const r = stage.getBoundingClientRect();
+        const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+        const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+        frame.style.transform = `rotateY(${(nx * 6).toFixed(2)}deg) rotateX(${(-ny * 5).toFixed(2)}deg)`;
+        if (hudLight) {
+          hudLight.textContent = `VIEW ${nx >= 0 ? "+" : ""}${(nx * 6).toFixed(1)}° · AABB + MEP`;
         }
-        window.addEventListener("resize", resizeThree);
-        resizeThree();
-
-        if (finePointer && !reduced) {
-          stage.addEventListener("pointermove", (e) => {
-            const r = stage.getBoundingClientRect();
-            pointerTiltX = ((e.clientX - r.left) / r.width) * 2 - 1;
-            pointerTiltY = ((e.clientY - r.top) / r.height) * 2 - 1;
-            if (hudLight) {
-              hudLight.textContent = `ORBIT ${pointerTiltX >= 0 ? "+" : ""}${(pointerTiltX * 18).toFixed(1)}° · MEP + AABB`;
-            }
-            if (!window._aboutActive) {
-              rootGroup.rotation.y = -0.62 + pointerTiltX * 0.28;
-              rootGroup.rotation.x = 0.28 + pointerTiltY * 0.14;
-              renderer.render(scene, camera);
-            }
-          });
-        }
-      } catch (_err) {
-        threeReady = false;
-      }
+      });
+      stage.addEventListener("pointerleave", () => {
+        frame.style.transform = "";
+      });
     }
 
     function applyStoryProgress(p) {
-      window._aboutActive = p > 0.02 && p < 0.98;
-
-      // 1. Word-by-word statement illumination (0.00 -> 0.28)
+      // 1. Word-by-word illumination (0.00 -> 0.28)
       const wordProg = Math.min(1, p / 0.28);
       const litCount = Math.floor(wordProg * words.length);
       words.forEach((w, idx) => w.classList.toggle("on", idx <= litCount));
 
-      // 2. Scan HUD & Beam (0.26 -> 0.48)
+      // 2. Crisp scan rule (0.24 -> 0.50)
       const scanT = Math.max(0, Math.min(1, (p - 0.26) / 0.22));
       const inScan = p >= 0.24 && p <= 0.50;
       if (scanBeam) {
@@ -452,8 +367,7 @@
         scanBeam.style.top = (scanT * 100).toFixed(1) + "%";
       }
 
-      // 3. Exploded Layers + Phases (0.48 -> 0.78)
-      const expT = p < 0.48 ? 0 : (p < 0.78 ? Math.sin(((p - 0.48) / 0.30) * Math.PI) : 0);
+      // 3. Architectural Phases (0.46 -> 0.82)
       const inPhase = p >= 0.46 && p < 0.82;
       if (stmt) stmt.style.opacity = inPhase || p >= 0.82 ? "0" : "1";
       if (phaseBox) {
@@ -469,37 +383,27 @@
         }
       }
 
+      if (renderImg) {
+        const zoom = p < 0.46 ? 1 : (p < 0.82 ? 1.07 : 1.02);
+        renderImg.style.transform = `scale(${zoom})`;
+      }
+
       if (hudMode) {
-        if (p < 0.48) hudMode.textContent = `SCAN ${String(Math.round(scanT * 100)).padStart(3, "0")}% · BIM GEOMETRY`;
-        else if (p < 0.80) hudMode.textContent = "3D BIM CORE // EXPLODED LAYERS";
-        else hudMode.textContent = "CLASH SOLVER // AABB ACTIVE";
+        if (p < 0.48) hudMode.textContent = `SECTION ${String(Math.round(scanT * 100)).padStart(3, "0")}% · BIM MODEL`;
+        else if (p < 0.80) hudMode.textContent = "CLASH CHECK · SOLID BOOLEAN";
+        else hudMode.textContent = "PRODUCTION METRICS LOCKED";
       }
       if (hudLayer) {
-        hudLayer.textContent = expT > 0.1 ? "Z-STACK // 3 LAYERS" : "Z-STACK // LOCKED";
+        hudLayer.textContent = inPhase ? "PLENUM AUDIT" : "COORDINATE LOCK";
       }
 
       // 4. Stats Finale (0.82 -> 1.00)
       const showStats = p >= 0.82;
-      const relumaStage = document.querySelector(".reluma-stage");
       if (relumaStage) relumaStage.classList.toggle("is-centered", showStats);
       if (aboutLeft) aboutLeft.style.opacity = showStats ? "0" : "1";
       stats.forEach((st, i) => {
         st.classList.toggle("is-vis", p >= 0.82 + i * 0.03);
       });
-
-      // Animate 3D BIM Building & Exploded MEP / AABB Clash Volume
-      if (threeReady && renderer && scene && camera) {
-        rootGroup.rotation.y = -0.62 + p * Math.PI * 1.15 + pointerTiltX * 0.22;
-        rootGroup.rotation.x = 0.28 + expT * 0.16 + pointerTiltY * 0.1;
-
-        structGroup.position.y = -expT * 0.42;
-        mepGroup.position.y = expT * 0.18;
-        clashGroup.position.y = 0.56 + expT * 0.72;
-        clashGroup.rotation.y = p * Math.PI * 2;
-        clashBoxMat.opacity = 0.55 + Math.max(expT, inScan ? 0.45 : 0.2) * 0.45;
-
-        renderer.render(scene, camera);
-      }
     }
 
     if (gsap && ScrollTrigger && window.innerWidth > 900 && !reduced) {
@@ -507,21 +411,18 @@
         trigger: "#about",
         pin: "#about-stage",
         start: "top top",
-        end: "+=360%",
+        end: "+=340%",
         scrub: 0.45,
         onUpdate: (self) => applyStoryProgress(self.progress)
       });
     } else {
       words.forEach((w) => w.classList.add("on"));
       stats.forEach((s) => s.classList.add("is-vis"));
-      if (threeReady && renderer && scene && camera) {
-        renderer.render(scene, camera);
-      }
     }
   }
 
   // ------------------------------------------------------------------------
-  // 6. LENIS + GSAP + HORIZONTAL WORK TRACK + NATIVE DIALOG MODAL
+  // 6. LENIS + GSAP + HORIZONTAL WORK TRACK
   // ------------------------------------------------------------------------
   let lenis = null;
 
@@ -530,6 +431,8 @@
     const gsap = hasGSAP ? window.gsap : null;
     const ScrollTrigger = hasGSAP ? window.ScrollTrigger : null;
     if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
+
+    initHeroEffects(gsap);
 
     if (typeof window.Lenis !== "undefined" && !reduced) {
       lenis = new window.Lenis({
@@ -614,16 +517,14 @@
       });
     }
 
-    // Init Section 02 3D Story
-    initAboutReluma(gsap, ScrollTrigger);
+    initAboutStory(gsap, ScrollTrigger);
 
-    // Reveal animations (.rv)
     if (hasGSAP && !reduced) {
       ScrollTrigger.batch(".rv", {
-        start: "top 88%",
-        onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 0.85, ease: "expo.out", stagger: 0.08, overwrite: "auto" }),
-        onEnterBack: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 0.65, ease: "expo.out", overwrite: "auto" })
+        start: "top 92%",
+        onEnter: (batch) => gsap.fromTo(batch, { y: 18 }, { y: 0, duration: 0.75, ease: "expo.out", stagger: 0.06, overwrite: "auto" })
       });
+      window.addEventListener("load", () => { ScrollTrigger.refresh(); });
     }
 
     // Section 06 Production Benchmarks Switcher
@@ -681,7 +582,6 @@
       }, 6500);
     }
 
-    // Marquee Pause Control
     const brandsWrap = document.getElementById("brands");
     const mPauseBtn = document.getElementById("mpause");
     if (brandsWrap && mPauseBtn) {
@@ -692,13 +592,12 @@
       });
     }
 
-    // Magnetic Circular Button (#mag)
     const mag = document.getElementById("mag");
     if (mag && finePointer && !reduced) {
       mag.addEventListener("pointermove", (e) => {
         const r = mag.getBoundingClientRect();
-        const dx = (e.clientX - (r.left + r.width / 2)) * 0.25;
-        const dy = (e.clientY - (r.top + r.height / 2)) * 0.25;
+        const dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
         mag.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
       });
       mag.addEventListener("pointerleave", () => {
@@ -731,7 +630,7 @@
       pills: ["C#", "Visual Studio", "Revit API", "Conduit QA", "Schedule Automation"],
       title: "Electrical Automation Suite",
       context: "BMSI · Gurugram (Daily Engineering Use)",
-      role: "BIM Automation Consultant (Part-Time)",
+      role: "BIM Automation Consultant",
       outcome: "Used daily across electrical engineering deliverables",
       img: "assets/proj-electrical-suite.jpg",
       bullets: [
@@ -770,7 +669,7 @@
       pills: ["Three.js", "GPU-Instanced", "PPE Safety AI", "Groq AI", "Dubai"],
       title: "Jumeirah Digital Twin",
       context: "Codeus IT Solution · Jumeirah Island, Dubai",
-      role: "BIM Developer (Part-Time)",
+      role: "BIM Developer",
       outcome: "1,000+ GPU workers · Live PPE & multi-phase views",
       img: "assets/proj-digital-twin.jpg",
       bullets: [
@@ -953,7 +852,6 @@
 
   window.addEventListener("DOMContentLoaded", () => {
     runPreloader();
-    initDotMatrix();
     initScrollAndUI();
   });
 })();
